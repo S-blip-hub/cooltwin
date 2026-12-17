@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoolTwin Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a building-physics instrument shown to a jury and to hall wardens
+   IDEA an architect's exploded axonometric of the hall that behaves like a thermal camera through time
+   PICTURE three floor plates of one block, every room a tile coloured by its temperature, with a time scrubber
+   COLOUR navy ground band, white work surface, diverging cool-blue to heat-red around the comfort limit, money green
+   TYPE Inter Tight 800 for titles and big figures + Inter
+   LAYOUT laptop: band with controls; hall picture 2/3 left, room inspector 1/3 right; budget band; calibration lab. Phone: stacked, picture first */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1220);--panel:light-dark(#f4f7fb,#121c2f);--line:light-dark(#dbe2ec,#25324a);
+ --ink:light-dark(#0b2545,#e8eef8);--ink2:light-dark(#536179,#9fb0c8);--navy:light-dark(#0b2545,#081426);
+ --heat:light-dark(#d4561c,#ff8a4c);--cool:light-dark(#1f6fd1,#5aa2ff);--money:light-dark(#00876c,#2fc79f);
+ --grey:light-dark(#9aa3b1,#6c7a90);--slab:light-dark(#c9d1dc,#33415a);--corr:light-dark(#e6eaf0,#1c2840);--tile-edge:light-dark(#ffffff,#0b1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:18px}
+.top .in{max-width:1360px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+h1{font:800 clamp(30px,4vw,46px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{color:#7cc0ff}
+.top p{margin:6px 0 0;color:#c9d6ea;max-width:620px;font-size:15px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl small{color:#9fb6d6;font-size:13px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px}
+.seg button{font:600 14px Inter,sans-serif;color:#dfe8f6;background:transparent;border:0;border-radius:9px;padding:9px 12px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#0b2545}
+.seg button:focus-visible,button:focus-visible{outline:3px solid #7cc0ff;outline-offset:2px}
+main{max-width:1360px;margin:0 auto}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding-block:18px 8px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h2{font:700 18px/1.25 Inter,sans-serif;margin:0 0 2px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 8px}
+#hall{width:100%;height:auto;display:block;touch-action:manipulation}
+#hall .tile{cursor:pointer;stroke:var(--tile-edge);stroke-width:1.2}
+#hall .tile.sel{stroke:var(--ink);stroke-width:3}
+#hall text{font-family:Inter,sans-serif}
+.timebar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:6px}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--cool);color:#fff;font-size:18px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--cool);height:28px}
+.clock{font:700 15px Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.clock small{display:block;color:var(--ink2);font-weight:500;font-size:13px}
+#strip{width:100%;height:64px;display:block;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);margin-top:6px}
+.ramp{display:inline-block;width:160px;height:10px;border-radius:5px;vertical-align:middle}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kp div{background:var(--panel);border-radius:12px;padding:10px 12px}
+.kp b{display:block;font:800 26px/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kp span{font-size:13px;color:var(--ink2)}
+#roomchart{width:100%;height:190px;display:block}
+.fixlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.chip.on{background:color-mix(in srgb,var(--cool) 14%,transparent);border-color:var(--cool)}
+.band2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-block:12px}
+.band2>div{padding:14px 16px;border-left:1px solid var(--line)}
+.band2>div:first-child{border-left:0}
+.band2 b{display:block;font:800 clamp(24px,2.6vw,32px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.band2 span{font-size:13px;color:var(--ink2)}
+.good{color:var(--money)}.hot{color:var(--heat)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding-block:8px 12px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;background:var(--panel)}
+.drop.over{border-color:var(--cool)}
+.btn{font:600 14px Inter,sans-serif;border:1px solid var(--cool);color:var(--cool);background:transparent;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.solid{background:var(--cool);color:#fff}
+.progress{height:6px;border-radius:3px;background:var(--panel);overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;width:0;background:var(--cool);transition:width .2s}
+#fitchart{width:100%;height:220px;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--ink2);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:8px 8px}
+.how h3{font:700 16px Inter,sans-serif;margin:0 0 4px}
+.how p{margin:0;color:var(--ink2);font-size:14.5px}
+.pick{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px;font-size:14px;color:var(--ink2)}
+.pick select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-left:4px;min-height:40px}
+.note{color:var(--ink2);font-size:13px;padding-block:6px 30px}
+.note a{color:var(--cool)}
+code{font-size:13px;background:var(--panel);padding:1px 6px;border-radius:5px}
+@media(max-width:1020px){.stage{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.band2{grid-template-columns:1fr 1fr}.band2>div:nth-child(3){border-left:0}.band2>div:nth-child(n+3){border-top:1px solid var(--line)}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.ramp{width:110px}}
+</style>
+
+<header class="top gut">
+  <div class="in">
+    <div>
+      <h1>Cool<span>Twin</span> Studio</h1>
+      <p>A digital twin of one RP Hall block, every room coloured by how hot it feels, hour by hour. Pick the block, the weather and a CoolTwin tier, then press play.</p>
+    </div>
+    <div class="ctl">
+      <small>Block</small>
+      <div class="seg" id="blk"><button data-v="old" aria-pressed="true">Older block, G+2 (60 rooms)</button><button data-v="new" aria-pressed="false">Newer block, G+3 (80 rooms)</button></div>
+      <small>Weather</small>
+      <div class="seg" id="wx"><button data-v="real2024" aria-pressed="true">Real 2024 heatwave (27 Apr – 3 May)</button><button data-v="typical" aria-pressed="false">Typical May (simulated)</button></div>
+      <small>CoolTwin tier</small>
+      <div class="seg" id="tier"><button data-v="none">Today</button><button data-v="ess">Essential</button><button data-v="plus">Plus</button><button data-v="pro" aria-pressed="true">Pro</button><button data-v="prohw">Pro + heatwave</button></div>
+      <small>Which rooms get fixes</small>
+      <div class="seg" id="cov"><button data-v="plan" aria-pressed="true">Only the hottest (RP Hall plan)</button><button data-v="all" aria-pressed="false">Every room</button></div>
+    </div>
+  </div>
+</header>
+
+<main class="gut">
+  <section class="stage">
+    <div class="card">
+      <h2 id="hallhead">The hall right now</h2>
+      <p class="sub" id="hallsub"></p>
+      <svg id="hall" role="img" aria-label="Exploded axonometric of a three-floor hall block, rooms coloured by temperature"></svg>
+      <div class="timebar">
+        <button class="play" id="play" aria-label="Play">▶</button>
+        <input type="range" id="t" min="0" max="1007" value="522" aria-label="Time">
+        <div class="clock" id="clock"></div>
+      </div>
+      <svg id="strip" role="img" aria-label="Outdoor temperature over the week"></svg>
+      <div class="legend">
+        <span>Operative temperature</span><span class="ramp" id="ramp"></span><span id="rampl"></span>
+        <label class="toggle"><input type="checkbox" id="sens" checked> Show sensor plan</label>
+      </div>
+      <p class="sub" style="margin:6px 0 0">Each floor: front row = west-facing rooms, grey strip = corridor, back row = east-facing rooms. Red dots = the 8 sample rooms with sensors and the rooftop weather node.</p>
+    </div>
+    <div class="card" id="insp">
+      <div class="pick"><label>Floor <select id="sf"></select></label><label>Side <select id="sr"><option value="W">West</option><option value="E">East</option></select></label><label>Room <select id="sx"></select></label></div>
+      <h2 id="rname">Room</h2>
+      <p class="sub" id="rdesc"></p>
+      <svg id="roomchart" role="img" aria-label="Selected room temperature over the week"></svg>
+      <div class="legend"><span><i style="display:inline-block;width:18px;height:3px;background:var(--heat);vertical-align:middle"></i> today</span><span><i style="display:inline-block;width:18px;height:3px;background:var(--cool);vertical-align:middle"></i> with tier</span><span><i style="display:inline-block;width:18px;border-top:2px dashed var(--ink);vertical-align:middle"></i> comfort limit</span></div>
+      <div class="kp" id="rkp"></div>
+      <div class="fixlist" id="rfix"></div>
+    </div>
+  </section>
+
+  <section class="band2" id="bud" aria-live="polite"></section>
+  <p class="sub" style="margin:-4px 0 12px">/*__RPNOTE__*/</p>
+
+  <section class="card" style="margin-block:12px">
+    <h2>Calibration lab: make a twin of your own room</h2>
+    <p class="sub">Drop a sensor log (CSV with <code>timestamp, t_out, solar, t_in</code>, optional <code>t_surface</code>, <code>rh_out</code>; regular steps) or use the sample log. The twin is fitted right here in the browser.</p>
+    <div class="lab">
+      <div>
+        <div class="drop" id="drop">
+          <p style="margin:0 0 10px">Drop a CSV here or</p>
+          <label class="btn" for="file">Choose file</label> <input type="file" id="file" accept=".csv,text/csv" hidden>
+          <button class="btn solid" id="sample">Use the sample log</button>
+          <div class="progress"><i id="prog"></i></div>
+          <p class="sub" id="labmsg" style="margin-top:10px">Sample: 21 days, room air and ceiling probe every 30 minutes, under real Kharagpur weather (15 Apr – 5 May 2024). The sample room is simulated, so its true properties are known.</p>
+        </div>
+        <div class="scroll" style="margin-top:12px"><table id="fittab"></table></div>
+      </div>
+      <div>
+        <svg id="fitchart" role="img" aria-label="Measured versus calibrated twin"></svg>
+        <p class="sub" style="margin:4px 0 6px">What the fitted twin of this room predicts for the real 2024 heatwave (27 Apr – 3 May):</p>
+        <div class="scroll"><table id="tiertab"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div><h3>1 · Measure</h3><p>Eight sample rooms per block carry a room-air sensor and a ceiling probe; one CO₂ test measures ventilation; a rooftop node logs air and sun. Every 10 minutes, about a lakh readings per audit.</p></div>
+    <div><h3>2 · Model</h3><p>Each room is two heat "tanks", air and concrete, joined by heat "pipes", plus a clay panel when PRO is fitted. Seven physical parameters are fitted to the data and tested on days the twin never saw.</p></div>
+    <div><h3>3 · Decide and verify</h3><p>Every fix is a change to a real property: roof reflectance, window sun, night air, a cool ceiling. The twin ranks them per rupee; the same sensors then prove the result in treated versus untreated rooms.</p></div>
+  </section>
+
+  <p class="note">Weather: Open-Meteo / ECMWF ERA5 hourly reanalysis for the IIT Kharagpur grid cell (cross-checked against NASA POWER; IMD recorded 47.2 °C at Kalaikunda on 30 April 2024). Rooms are a calibrated twin of a top-floor room; other rooms vary by floor, facade and end walls with simplified window sun. Sensor readings are simulated until the RP Hall pilot. Costs are indicative. Open-source engine: <a href="https://github.com/S-blip-hub/cooltwin">github.com/S-blip-hub/cooltwin</a>.</p>
+</main>
+
+<script>
+{
+/*__DATA__*/
+/*__ENGINE__*/
+const $ = id => document.getElementById(id);
+const STEP = 600, SPD = 144, FROM = SPD, NSHOW = 7 * SPD;
+const BASE = { roof_wet: false, fan_smart: false, alpha_wet: 0.35, mist_solar_min: 150, ach_fan: 8, fan_dT: 1, ceiling_panel: false, panel_area: 6, panel_h_conv: 2.5, panel_h_rad: 5.5, panel_C_m2: 35000, panel_U_back: 1.2, panel_G_water_m2: 6.7, tower_approach: 3, panel_view: 0.25, pump_share_w: 20, panel_on_above: 27, ...DATA.params };
+const FX = Object.fromEntries(CT.FIXES.map(f => [f.id, f]));
+const TIERS = { none: [], ess: ['cool_roof', 'bamboo_chik'], plus: ['cool_roof', 'bamboo_chik', 'smart_flush'], pro: ['cool_roof', 'bamboo_chik', 'smart_flush', 'cool_ceiling'], prohw: ['cool_roof', 'bamboo_chik', 'smart_flush', 'cool_ceiling', 'mist_roof'] };
+const TNAME = { none: 'Today', ess: 'Essential', plus: 'Plus', pro: 'Pro', prohw: 'Pro + heatwave' };
+const BLOCKS = {
+  old: { names: ['Ground', 'First', 'Top'], sensors: [[2, 0, 'W'], [2, 9, 'E'], [2, 4, 'W'], [2, 5, 'E'], [2, 9, 'W'], [1, 3, 'W'], [1, 6, 'E'], [0, 5, 'W']] },
+  new: { names: ['Ground', 'First', 'Second', 'Top'], sensors: [[3, 0, 'W'], [3, 9, 'E'], [3, 4, 'W'], [3, 5, 'E'], [3, 9, 'W'], [2, 3, 'W'], [2, 6, 'E'], [0, 5, 'W']] } };
+const NX = 10, ROWS = ['W', 'E'];
+let FLOORS, NF, TOP, SENSORS;
+const st = { block: 'old', wx: 'real2024', tier: 'pro', cov: 'plan', t: 522, sel: [2, 4, 'W'], playing: false };
+function setBlock() {
+  const b = BLOCKS[st.block]; FLOORS = b.names; NF = FLOORS.length; TOP = NF - 1; SENSORS = b.sensors;
+  $('sf').innerHTML = FLOORS.map((n, i) => `<option value="${i}">${n}</option>`).reverse().join('');
+}
+setBlock();
+const inr = x => { const s = String(Math.round(x)); if (s.length <= 3) return s; let h = s.slice(0, -3), t = s.slice(-3), p = []; while (h.length > 2) { p.unshift(h.slice(-2)); h = h.slice(0, -2); } if (h) p.unshift(h); return p.concat(t).join(','); };
+const lakh = x => x >= 1e5 ? '₹' + (x / 1e5).toFixed(1) + ' lakh' : '₹' + inr(x);
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const hottest = (f, row) => f === TOP || (f === TOP - 1 && row === 'W');   // the plan's rooms for fans and the AC comparison
+
+// which fixes a room receives: roof measures act on the top floor only
+function roomFixes(tier, f, row) {
+  const out = [];
+  for (const id of TIERS[tier]) {
+    if (id === 'cool_roof' || id === 'mist_roof') { if (f === TOP) out.push(id); }
+    else if (st.cov === 'all') out.push(id);
+    else if (id === 'cool_ceiling') { if (f === TOP) out.push(id); }
+    else if (id === 'bamboo_chik') { if (row === 'W') out.push(id); }
+    else if (id === 'smart_flush') { if (hottest(f, row)) out.push(id); }
+  }
+  return out;
+}
+function roomParams(f, row, end, fixes) {
+  let p = { ...BASE, orient: row };
+  if (f < TOP) p = { ...p, R_roof: 1e3, dt_sky: 0 };   // a floor above instead of the sun-baked roof
+  if (end) p = { ...p, R_ie: p.R_ie * 0.8 };          // one more exposed wall
+  for (const id of fixes) p = FX[id].apply(p);
+  return p;
+}
+let R = null;
+function compute() {
+  const w = DATA.scenarios[st.wx], n = w.t_out.length;
+  const hours = Array.from({ length: n }, (_, k) => (k * 10 / 60) % 24);
+  const lim = CT.imacLimit(w.t_out, SPD), cache = {}, rooms = {};
+  const run = (f, row, end, fixes) => { const key = [f, row, end, fixes.join('+')].join('|'); return cache[key] || (cache[key] = CT.simulate(w, roomParams(f, row, end, fixes), STEP, hours, FROM)); };
+  for (let f = 0; f < NF; f++) for (const row of ROWS) for (let x = 0; x < NX; x++) {
+    const end = x === 0 || x === NX - 1, fixes = roomFixes(st.tier, f, row);
+    const b = run(f, row, end, []), t = run(f, row, end, fixes);
+    rooms[[f, x, row].join('|')] = { f, x, row, end, fixes, base: b, tier: t, mb: CT.metrics(b.top, hours, FROM, lim, 1 / 6), mt: CT.metrics(t.top, hours, FROM, lim, 1 / 6), water: (t.water || 0) / 7 };
+  }
+  R = { w, hours, lim, rooms, start: new Date(w.start.replace(' ', 'T')) };
+}
+const at = k => new Date(R.start.getTime() + k * 600000);
+
+// colour: diverging blue - grey - red around the comfort limit
+const STOPS = [[27, [27, 100, 190]], [30, [132, 185, 243]], [32, [233, 233, 233]], [35, [244, 165, 130]], [38, [226, 98, 31]], [42, [150, 35, 15]]];
+function col(v) {
+  if (v <= STOPS[0][0]) return `rgb(${STOPS[0][1]})`;
+  for (let i = 1; i < STOPS.length; i++) if (v <= STOPS[i][0]) { const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], u = (v - a) / (b - a); return `rgb(${ca.map((c, j) => Math.round(c + u * (cb[j] - c))).join(',')})`; }
+  return `rgb(${STOPS[STOPS.length - 1][1]})`;
+}
+$('ramp').style.background = `linear-gradient(90deg,${STOPS.map(s => col(s[0]) + ' ' + ((s[0] - 27) / 15 * 100).toFixed(0) + '%').join(',')})`;
+$('rampl').textContent = '27 °C · 32 °C limit · 42 °C';
+
+// exploded oblique axonometric, drawn at true pixel size
+function drawHall() {
+  const svg = $('hall'), W = svg.clientWidth || 800;
+  const tw = Math.min(70, (W - 16) / (NX + 1.5)), dx = tw * 0.5, dy = tw * 0.4, plate = 3 * dy, gap = Math.max(34, tw * 0.5), H = plate + gap;
+  const top = 26, y0 = top + NF * H + plate, x0 = Math.max(8, (W - tw * (NX + 1.5)) / 2), Ht = y0 + 14;
+  svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`); svg.style.height = Ht + 'px';
+  const P = (x, y, z) => [x0 + x * tw + y * dx, y0 - z * H - y * dy];
+  const poly = pts => pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const k = FROM + st.t, tier = TIERS[st.tier], fs = W < 520 ? 13 : 14;
+  let g = '';
+  for (let f = 0; f < NF; f++) {
+    const a = P(0, 0, f), b = P(NX, 0, f);
+    g += `<polygon points="${poly([a, b, [b[0], b[1] + 8], [a[0], a[1] + 8]])}" fill="var(--slab)"/>`;
+    for (let yi = 2; yi >= 0; yi--) for (let x = 0; x < NX; x++) {
+      const pts = [P(x, yi, f), P(x + 1, yi, f), P(x + 1, yi + 1, f), P(x, yi + 1, f)];
+      if (yi === 1) { g += `<polygon points="${poly(pts)}" fill="var(--corr)"/>`; continue; }
+      const row = yi === 0 ? 'W' : 'E', r = R.rooms[[f, x, row].join('|')], v = r.tier.top[k];
+      const sel = st.sel[0] === f && st.sel[1] === x && st.sel[2] === row;
+      g += `<polygon class="tile${sel ? ' sel' : ''}" data-r="${f}|${x}|${row}" points="${poly(pts)}" fill="${col(v)}"><title>${FLOORS[f]} floor, ${row === 'W' ? 'west' : 'east'} room ${x + 1}: ${v.toFixed(1)} °C</title></polygon>`;
+    }
+    const lp = P(0, 3, f);
+    g += `<text x="${lp[0]}" y="${lp[1] - 9}" font-size="${fs}" font-weight="700" fill="var(--ink)">${FLOORS[f]} floor</text>`;
+  }
+  const coated = tier.includes('cool_roof'), rp = [P(0, 0, NF), P(NX, 0, NF), P(NX, 3, NF), P(0, 3, NF)];
+  g += `<polygon points="${poly(rp)}" fill="${coated ? 'var(--bg)' : 'var(--slab)'}" stroke="var(--grey)" stroke-width="1.2" stroke-dasharray="${coated ? '0' : '6 4'}"/>`;
+  const rl = P(0, 3, NF), rt = P(NX / 2, 1.5, NF);
+  g += `<text x="${rl[0]}" y="${rl[1] - 9}" font-size="${fs}" font-weight="700" fill="var(--ink)">Roof</text>`;
+  g += `<text x="${rt[0]}" y="${rt[1] + 5}" text-anchor="middle" font-size="13" fill="var(--ink2)">${coated ? 'cool roof coating' : 'bare concrete slab'}${tier.includes('mist_roof') ? ' + solar mist' : ''}</text>`;
+  if (tier.includes('cool_ceiling')) for (const x of [0.7, 9.3]) { const c = P(x, 2.5, NF), s = Math.max(10, tw * 0.34); g += `<rect x="${c[0] - s / 2}" y="${c[1] - s * 0.8}" width="${s}" height="${s * 0.8}" rx="2" fill="var(--money)"><title>Shared rooftop evaporative cooler for the cool ceilings</title></rect>`; }
+  if ($('sens').checked) {
+    const rr = Math.max(4, tw * 0.11);
+    for (const [f, x, row] of SENSORS) { const c = P(x + 0.5, row === 'W' ? 0.5 : 2.5, f); g += `<circle cx="${c[0]}" cy="${c[1]}" r="${rr}" fill="#d93b3b" stroke="#fff" stroke-width="1.5" pointer-events="none"/>`; }
+    const c = P(9.4, 0.5, NF); g += `<circle cx="${c[0]}" cy="${c[1]}" r="${rr + 1}" fill="#d93b3b" stroke="#fff" stroke-width="1.5"><title>Rooftop weather node</title></circle>`;
+  }
+  svg.innerHTML = g;
+  const ts = at(k), hh = ts.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const lbl = st.wx === 'real2024' ? `${ts.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} 2024, ${hh}` : `Day ${Math.floor(st.t / SPD) + 1}, ${hh}`;
+  $('clock').innerHTML = `${lbl}<small>outdoor ${R.w.t_out[k].toFixed(1)} °C · sun ${Math.round(R.w.solar[k])} W/m²</small>`;
+  const all = Object.values(R.rooms), a0 = mean(all.map(r => r.base.top[k])), a1 = mean(all.map(r => r.tier.top[k]));
+  const o0 = all.filter(r => r.base.top[k] > R.lim).length, o1 = all.filter(r => r.tier.top[k] > R.lim).length;
+  $('hallhead').textContent = st.tier === 'none' ? `Now: rooms average ${a0.toFixed(1)} °C; ${o0} of ${all.length} above the comfort limit` : `Now: rooms average ${a0.toFixed(1)} °C today, ${a1.toFixed(1)} °C with ${TNAME[st.tier]}`;
+  const lim = R.lim.toFixed(1), wxs = st.wx === 'real2024' ? 'Real April–May 2024 weather.' : 'Typical May weather.';
+  $('hallsub').textContent = st.tier === 'none' ? `${wxs} Tap a room.` : o0 !== o1 ? `Rooms above the ${lim} °C comfort limit: ${o0} today, ${o1} with ${TNAME[st.tier]}. ${wxs} Tap a room.` : `${o0 === all.length ? `All ${o0} rooms are` : o0 ? `${o0} rooms are` : 'No room is'} above the ${lim} °C comfort limit at this hour either way; the band below shows how much excess heat ${TNAME[st.tier]} removes over the week. Tap a room.`;
+  drawStrip(); drawRoom();
+}
+function drawStrip() {
+  const s = $('strip'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const t = R.w.t_out.slice(FROM, FROM + NSHOW), lo = Math.min(...t) - 1, hi = Math.max(...t) + 1;
+  const X = i => 6 + (W - 12) * Math.max(0, Math.min(NSHOW - 1, i)) / (NSHOW - 1), Y = v => 4 + (H - 22) * (1 - (v - lo) / (hi - lo));
+  let g = '';
+  for (let d = 0; d <= 7; d++) { const a = X(d * SPD - 12), b = X(d * SPD + 36); if (b > a) g += `<rect x="${a}" y="2" width="${b - a}" height="${H - 18}" fill="var(--panel)"><title>sleeping hours, 22:00–06:00</title></rect>`; }
+  g += `<path d="${t.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--grey)" stroke-width="1.6"/>`;
+  for (let d = 0; d < 7; d++) { if (W < 520 && d % 2) continue; const lab = st.wx === 'real2024' ? at(FROM + d * SPD).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Day ' + (d + 1); g += `<text x="${X(d * SPD + 72)}" y="${H - 3}" text-anchor="middle" font-size="12" fill="var(--ink2)" font-family="Inter">${lab}</text>`; }
+  g += `<line x1="${X(st.t)}" x2="${X(st.t)}" y1="0" y2="${H - 15}" stroke="var(--cool)" stroke-width="2.5"/>`;
+  s.innerHTML = g;
+}
+function drawRoom() {
+  const [f, x, row] = st.sel, r = R.rooms[[f, x, row].join('|')];
+  $('sf').value = f; $('sr').value = row; $('sx').value = x;
+  $('rname').textContent = `${FLOORS[f]} floor · ${row === 'W' ? 'west' : 'east'} · room ${x + 1}${r.end ? ' (end room)' : ''}`;
+  const sensor = SENSORS.some(q => q[0] === f && q[1] === x && q[2] === row);
+  $('rdesc').textContent = (f === TOP ? 'Under the sun-baked roof slab. ' : 'Shielded by the floor above. ') + (row === 'W' ? 'Afternoon sun on the window. ' : 'Morning sun on the window. ') + (sensor ? 'One of the eight sample rooms with sensors.' : '');
+  const s = $('roomchart'), W = s.clientWidth, H = s.clientHeight;
+  if (W) {
+    const b = Array.from(r.base.top.slice(FROM, FROM + NSHOW)), t = Array.from(r.tier.top.slice(FROM, FROM + NSHOW));
+    const lo = Math.floor(Math.min(...t, ...b, R.lim) - 1), hi = Math.ceil(Math.max(...b, ...t) + 1);
+    const m = { l: 32, r: 6, t: 8, b: 6 }, X = i => m.l + (W - m.l - m.r) * i / (NSHOW - 1), Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const path = a => { let d = ''; for (let i = 0; i < a.length; i += 2) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(a[i]).toFixed(1); return d; };
+    let g = '';
+    for (let v = Math.ceil(lo / 2) * 2; v <= hi; v += 2) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--ink2)" font-family="Inter">${v}°</text>`;
+    g += `<path d="${path(b)}" fill="none" stroke="var(--heat)" stroke-width="2"/>`;
+    if (st.tier !== 'none') g += `<path d="${path(t)}" fill="none" stroke="var(--cool)" stroke-width="2.6"/>`;
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(R.lim)}" y2="${Y(R.lim)}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+    g += `<line x1="${X(st.t)}" x2="${X(st.t)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--cool)" stroke-width="1.5" opacity=".6"/>`;
+    s.innerHTML = g;
+  }
+  const k = FROM + st.t, cut = r.mb.dh > 0 ? 100 * (1 - r.mt.dh / r.mb.dh) : 0;
+  $('rkp').innerHTML = `<div><b>${r.tier.top[k].toFixed(1)} °C</b><span>now${st.tier === 'none' ? '' : ` (today ${r.base.top[k].toFixed(1)} °C)`}</span></div><div><b class="good">${cut.toFixed(0)} %</b><span>less overheating this week (degree-hours)</span></div><div><b>${r.mb.peak.toFixed(1)} → ${r.mt.peak.toFixed(1)}</b><span>hottest hour of the week, °C</span></div><div><b>${r.mb.night.toFixed(1)} → ${r.mt.night.toFixed(1)}</b><span>average night, 22:00–06:00, °C</span></div>`;
+  $('rfix').innerHTML = (r.fixes.length ? r.fixes.map(id => `<span class="chip on">${FX[id].name.replace(' (Pro)', '').replace(' (heatwave add-on)', '')}</span>`).join('') : `<span class="chip">${st.tier === 'none' ? 'No fixes yet' : 'Not in this tier for this room'}</span>`) + (r.water > 0.1 ? `<span class="chip">≈ ${r.water.toFixed(1)} L water a day</span>` : '');
+}
+function drawBudget() {
+  const all = Object.values(R.rooms);
+  let cost = 0, w = 0, water = 0, d0 = 0, d1 = 0, t0 = 0, t1 = 0;
+  for (const r of all) { for (const id of r.fixes) { cost += FX[id].cost; w += FX[id].w; } water += r.water; d0 += r.mb.dh; d1 += r.mt.dh; if (r.f === TOP) { t0 += r.mb.dh; t1 += r.mt.dh; } }
+  const treated = all.filter(r => r.fixes.length).length, acRooms = st.cov === 'all' ? all.length : all.filter(r => hottest(r.f, r.row)).length;
+  $('bud').innerHTML = `<div><b>${lakh(cost)}</b><span>${st.tier === 'none' ? 'Today: nothing fitted' : `${TNAME[st.tier]} for this ${all.length}-room block; ${treated} rooms get fixes`}</span></div>
+    <div><b class="hot">${lakh(acRooms * CT.AC.capital)}</b><span>ACs in the ${acRooms} ${st.cov === 'all' ? '' : 'hottest '}rooms instead, plus ${lakh(acRooms * 960 * 8)} of electricity every year</span></div>
+    <div><b class="good">${st.tier === 'none' ? '0' : (100 * (1 - t1 / t0)).toFixed(0)} %</b><span>less overheating in top-floor rooms this week; whole block ${st.tier === 'none' ? '0' : (100 * (1 - d1 / d0)).toFixed(0)} %</span></div>
+    <div><b>${(w / 1000).toFixed(2)} kW</b><span>added electrical load (ACs: ${acRooms} kW)${water > 0.1 ? `; about ${inr(water)} L of water a day` : ''}</span></div>`;
+}
+function render() {
+  for (const [id, key] of [['blk', 'block'], ['wx', 'wx'], ['tier', 'tier'], ['cov', 'cov']]) document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === st[key])));
+  compute(); drawHall(); drawBudget();
+}
+for (const [id, key] of [['blk', 'block'], ['wx', 'wx'], ['tier', 'tier'], ['cov', 'cov']]) $(id).addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; if (key === 'block' && v !== st.block) { st.block = v; setBlock(); st.sel = [TOP, st.sel[1], st.sel[2]]; } st[key] = v; render(); });
+$('sx').innerHTML = Array.from({ length: NX }, (_, i) => `<option value="${i}">${i + 1}</option>`).join('');
+const pick = () => { st.sel = [+$('sf').value, +$('sx').value, $('sr').value]; drawHall(); };
+['sf', 'sr', 'sx'].forEach(id => $(id).addEventListener('change', pick));
+$('t').addEventListener('input', e => { st.t = +e.target.value; drawHall(); });
+$('sens').addEventListener('change', drawHall);
+$('hall').addEventListener('click', e => { const d = e.target.dataset && e.target.dataset.r; if (!d) return; const [f, x, row] = d.split('|'); st.sel = [+f, +x, row]; drawHall(); });
+let timer = null;
+$('play').addEventListener('click', () => {
+  st.playing = !st.playing; $('play').textContent = st.playing ? '❚❚' : '▶'; $('play').setAttribute('aria-label', st.playing ? 'Pause' : 'Play');
+  if (st.playing) timer = setInterval(() => { st.t = (st.t + 2) % NSHOW; $('t').value = st.t; drawHall(); }, 70); else clearInterval(timer);
+});
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = $('hall').clientWidth; if (R && w !== lastW) { lastW = w; drawHall(); } else if (R) { drawStrip(); drawRoom(); } });
+ro.observe($('hall')); ro.observe($('insp'));
+
+// calibration lab
+function parseCSV(txt) {
+  const lines = txt.trim().split(/\r?\n/), head = lines[0].split(',').map(h => h.trim().toLowerCase());
+  const idx = n => head.indexOf(n);
+  for (const n of ['timestamp', 't_out', 'solar', 't_in']) if (idx(n) < 0) throw new Error('missing column: ' + n);
+  const rows = lines.slice(1).map(l => l.split(',')), ts = rows.map(r => new Date(r[idx('timestamp')].trim().replace(' ', 'T')));
+  const step = Math.round((ts[1] - ts[0]) / 60000); if (!(step > 0)) throw new Error('could not read timestamps');
+  const num = n => idx(n) < 0 ? null : rows.map(r => parseFloat(r[idx(n)]));
+  const log = { step_min: step, t_out: num('t_out'), solar: num('solar'), t_in: num('t_in'), t_surface: num('t_surface'), rh_out: num('rh_out') || rows.map(() => 60) };
+  if (log.t_out.some(isNaN) || log.t_in.some(isNaN) || log.solar.some(isNaN)) throw new Error('empty or non-numeric values; fill gaps first');
+  if (rows.length < 3 * 24 * 60 / step) throw new Error('need at least three days of readings');
+  log.hours = ts.map(d => d.getHours() + d.getMinutes() / 60);
+  return log;
+}
+const STARTS = [{ R_ie: 0.033, R_im: 0.0025, R_roof: 0.035, C_i: 2e5, C_m: 1e7, alpha_roof: 0.75, g_win: 0.5 }, { R_ie: 0.05, R_im: 0.004, R_roof: 0.05, C_i: 4e5, C_m: 6e6, alpha_roof: 0.6, g_win: 0.3 }, { R_ie: 0.025, R_im: 0.002, R_roof: 0.03, C_i: 2e5, C_m: 1.4e7, alpha_roof: 0.85, g_win: 0.8 }];
+const TRUTH = { alpha_roof: 0.75, R_roof: 0.04, R_ie: 0.035, C_m: 8e6, g_win: 0.4 };
+let labBusy = false;
+function runLab(log, label, truth) {
+  if (labBusy) return; labBusy = true;
+  $('labmsg').textContent = `Fitting ${label}: ${log.t_out.length} readings at ${log.step_min}-minute steps, from three starting guesses…`;
+  $('prog').style.width = '4%';
+  const t0 = performance.now(); let best = null, i = 0;
+  const step = () => {
+    const r = CT.calibrate(log, { ...BASE, ...STARTS[i] }); if (!best || r.sse < best.sse) best = r;
+    i++; $('prog').style.width = (100 * i / STARTS.length).toFixed(0) + '%';
+    if (i < STARTS.length) setTimeout(step, 16); else { labBusy = false; showLab(log, best, truth, performance.now() - t0); }
+  };
+  setTimeout(step, 30);
+}
+function showLab(log, res, truth, ms) {
+  $('labmsg').textContent = `Done in ${(ms / 1000).toFixed(1)} s. Twin error ${res.rmse.toFixed(2)} °C (CV(RMSE) ${res.cv.toFixed(2)} %, NMBE ${res.nmbe.toFixed(2)} %; ASHRAE Guideline 14 allows 30 % and ±10 %)${res.usedSurface ? ', using the ceiling probe' : ''}.`;
+  const P = res.params, rows = [['Roof solar absorptance', 'alpha_roof', v => v.toFixed(2)], ['Roof resistance, K/W', 'R_roof', v => v.toFixed(3)], ['Slab and wall heat capacity, MJ/K', 'C_m', v => (v / 1e6).toFixed(1)], ['Wall and window resistance, K/W', 'R_ie', v => v.toFixed(3)], ['Window solar aperture, m²', 'g_win', v => v.toFixed(2)]];
+  $('fittab').innerHTML = `<tr><th>Fitted property</th><th class="r">Twin</th>${truth ? '<th class="r">True</th>' : ''}</tr>` + rows.map(([n, k, f]) => `<tr><td>${n}</td><td class="r">${f(P[k])}</td>${truth ? `<td class="r">${f(truth[k])}</td>` : ''}</tr>`).join('') + (truth ? `<tr><td colspan="3" style="color:var(--ink2);font-size:13px">The roof properties that drive the decision come back within a few per cent; wall and window values trade off against each other, which is why the kit adds a CO₂ ventilation test.</td></tr>` : '');
+  drawFit(log, res);
+  const w = DATA.scenarios.real2024, n = w.t_out.length, hours = Array.from({ length: n }, (_, k) => (k * 10 / 60) % 24), lim = CT.imacLimit(w.t_out, SPD);
+  const base = { ...P, t_init: null, tm_init: null }, b = CT.metrics(CT.simulate(w, base, STEP, hours, FROM).top, hours, FROM, lim, 1 / 6);
+  $('tiertab').innerHTML = '<tr><th>Tier</th><th class="r">Cost</th><th class="r">Peak, °C</th><th class="r">Overheating cut</th></tr>' + ['ess', 'plus', 'pro', 'prohw'].map(t => {
+    let p = { ...base }, cost = 0; for (const id of TIERS[t]) { p = FX[id].apply(p); cost += FX[id].cost; }
+    const m = CT.metrics(CT.simulate(w, p, STEP, hours, FROM).top, hours, FROM, lim, 1 / 6);
+    return `<tr><td>${TNAME[t]}</td><td class="r">₹${inr(cost)}</td><td class="r">${b.peak.toFixed(1)} → ${m.peak.toFixed(1)}</td><td class="r">${(100 * (1 - m.dh / b.dh)).toFixed(0)} %</td></tr>`;
+  }).join('');
+}
+function drawFit(log, res) {
+  const s = $('fitchart'), W = s.clientWidth, H = s.clientHeight, n = log.t_in.length;
+  const lo = Math.floor(Math.min(...log.t_out, ...log.t_in)) - 1, hi = Math.ceil(Math.max(...log.t_out, ...log.t_in)) + 1;
+  const m = { l: 32, r: 6, t: 22, b: 6 }, X = i => m.l + (W - m.l - m.r) * i / (n - 1), Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  let g = '';
+  for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--ink2)" font-family="Inter">${v}°</text>`;
+  g += `<path d="${log.t_out.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--grey)" stroke-width="1.2"/>`;
+  const every = W < 520 ? 3 : 2;
+  g += log.t_in.map((v, i) => i % every ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="1.8" fill="var(--heat)"/>`).join('');
+  g += `<path d="${Array.from(res.sim.tin).map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--cool)" stroke-width="2"/>`;
+  g += `<text x="${W - 6}" y="13" text-anchor="end" font-size="12" fill="var(--ink2)" font-family="Inter">grey: outdoor · dots: room sensor · blue: twin</text>`;
+  s.innerHTML = g;
+}
+const sampleLog = () => { const L = DATA.sample_log, n = L.t_out.length; return { ...L, hours: Array.from({ length: n }, (_, k) => (k * L.step_min / 60) % 24) }; };
+$('sample').addEventListener('click', () => runLab(sampleLog(), 'the sample log', TRUTH));
+const readFile = f => f.text().then(t => { try { runLab(parseCSV(t), f.name, null); } catch (err) { $('labmsg').textContent = 'Could not read that file: ' + err.message; } });
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) readFile(f); });
+const dz = $('drop');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+
+render();
+setTimeout(() => runLab(sampleLog(), 'the sample log', TRUTH), 600);
+}
+</script>
