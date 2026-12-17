@@ -1,0 +1,1243 @@
+{
+  "weather": {
+    "source": "Open-Meteo ERA5, IIT Kharagpur grid cell, 15 Apr - 5 May 2024",
+    "days": 21,
+    "peak_days": [
+      "2024-04-29",
+      "2024-05-02"
+    ],
+    "t_out_max": 45.1,
+    "t_out_min": 24.8,
+    "mean_daily_max": 42.74761904761905,
+    "solar_peak": 964.0
+  },
+  "imac": {
+    "running_mean_C": 34.70956127954779,
+    "neutral_C": 29.57,
+    "upper_90_C": 31.97,
+    "upper_80_C": 33.67
+  },
+  "true_params": {
+    "R_ie": 0.035,
+    "R_im": 0.003,
+    "R_roof": 0.04,
+    "C_i": 300000.0,
+    "C_m": 8000000.0,
+    "alpha_roof": 0.75,
+    "g_win": 0.4
+  },
+  "kit_fit": {
+    "fitted": {
+      "R_ie": 0.03634580259424778,
+      "R_im": 0.0029522178395186673,
+      "R_roof": 0.03990379703702697,
+      "C_i": 313899.6408645555,
+      "C_m": 8042883.751763622,
+      "alpha_roof": 0.7466223993801111,
+      "g_win": 0.41599773856616035
+    },
+    "train": {
+      "rmse_K": 0.19768759965919305,
+      "mae_K": 0.15820984891363468,
+      "cv_rmse_pct": 0.5172780787598805,
+      "nmbe_pct": 0.0073332989002226,
+      "peak_error_K": 0.6413233075737921
+    },
+    "test_days_11_14": {
+      "rmse_K": 0.20699363985161562,
+      "mae_K": 0.1665653239482299,
+      "cv_rmse_pct": 0.5261522347506945,
+      "nmbe_pct": 0.003520062601339611,
+      "peak_error_K": 0.27055211149567526
+    },
+    "heatwave_days": {
+      "rmse_K": 0.2038849165473397,
+      "mae_K": 0.16235947847037802,
+      "cv_rmse_pct": 0.5066720392232703,
+      "nmbe_pct": 0.0003449595758060802,
+      "peak_error_K": 0.27055211149567526
+    },
+    "ashrae14_hourly_limits": {
+      "cv_rmse_pct": 30.0,
+      "nmbe_pct": 10.0
+    }
+  },
+  "accuracy_air_vs_kit": {
+    "air_only": {
+      "mean_abs_err_pts": 2.3093271353873157,
+      "max_abs_err_pts": 7.2295837641427845,
+      "by_option": {
+        "bamboo_chik": 0.52,
+        "bamboo_roof_shade": 1.06,
+        "cool_roof": 1.51,
+        "over_deck_insulation": 1.98,
+        "pkg_essential": 1.39,
+        "pkg_plus": 5.13,
+        "pkg_pro": 2.03,
+        "pkg_pro_hw": 1.29,
+        "smart_flush": 5.88
+      }
+    },
+    "kit": {
+      "mean_abs_err_pts": 1.3883356031136909,
+      "max_abs_err_pts": 5.436835172191891,
+      "by_option": {
+        "bamboo_chik": 1.56,
+        "bamboo_roof_shade": 1.8,
+        "cool_roof": 1.05,
+        "over_deck_insulation": 0.56,
+        "pkg_essential": 1.24,
+        "pkg_plus": 0.6,
+        "pkg_pro": 1.83,
+        "pkg_pro_hw": 2.33,
+        "smart_flush": 1.51
+      }
+    },
+    "kit_advantage_x": 1.6633781703847905
+  },
+  "accuracy_air_vs_kit_typical_may": {
+    "air_only": {
+      "mean_abs_err_pts": 3.315257368076166,
+      "max_abs_err_pts": 12.92595753023631,
+      "by_option": {
+        "bamboo_chik": 1.3,
+        "bamboo_roof_shade": 3.27,
+        "cool_roof": 3.05,
+        "over_deck_insulation": 3.61,
+        "pkg_essential": 2.3,
+        "pkg_plus": 4.43,
+        "pkg_pro": 2.09,
+        "pkg_pro_hw": 0.55,
+        "smart_flush": 9.23
+      }
+    },
+    "kit": {
+      "mean_abs_err_pts": 1.4748473291264175,
+      "max_abs_err_pts": 6.658104139515192,
+      "by_option": {
+        "cool_roof": 1.24,
+        "pkg_essential": 2.21,
+        "bamboo_chik": 2.18,
+        "pkg_plus": 0.94,
+        "bamboo_roof_shade": 1.68,
+        "smart_flush": 3.09,
+        "pkg_pro": 0.36,
+        "pkg_pro_hw": 0.29,
+        "over_deck_insulation": 1.28
+      }
+    },
+    "kit_advantage_x": 2.247864780715887
+  },
+  "twin_table": [
+    {
+      "option": "baseline",
+      "label": "Existing room",
+      "cost_inr": 0.0,
+      "annual_cost_inr": 0.0,
+      "lifetime_years": NaN,
+      "fan_power_w": 0.0,
+      "peak_op_C": 43.042,
+      "mean_night_op_C": 37.335,
+      "hours_over_limit": 479.167,
+      "night_hours_over_limit": 179.167,
+      "degree_hours_over_limit": 3213.574,
+      "peak_reduction_K": 0.0,
+      "night_reduction_K": 0.0,
+      "overheat_dh_cut_pct": 0.0,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": NaN,
+      "peak_heat_index_C": 51.963,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "cool_roof",
+      "label": "Cool roof coating",
+      "cost_inr": 1800.0,
+      "annual_cost_inr": 360.0,
+      "lifetime_years": 5.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 41.173,
+      "mean_night_op_C": 36.094,
+      "hours_over_limit": 476.667,
+      "night_hours_over_limit": 176.667,
+      "degree_hours_over_limit": 2519.993,
+      "peak_reduction_K": 1.868,
+      "night_reduction_K": 1.241,
+      "overheat_dh_cut_pct": 21.583,
+      "overheat_hours_cut_pct": 0.522,
+      "degree_hours_saved_per_1000_inr": 385.323,
+      "peak_heat_index_C": 49.91,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_essential",
+      "label": "Essential: cool roof + bamboo chik",
+      "cost_inr": 3000.0,
+      "annual_cost_inr": 760.0,
+      "lifetime_years": 3.947,
+      "fan_power_w": 0.0,
+      "peak_op_C": 40.452,
+      "mean_night_op_C": 35.646,
+      "hours_over_limit": 474.833,
+      "night_hours_over_limit": 175.167,
+      "degree_hours_over_limit": 2238.006,
+      "peak_reduction_K": 2.59,
+      "night_reduction_K": 1.689,
+      "overheat_dh_cut_pct": 30.358,
+      "overheat_hours_cut_pct": 0.904,
+      "degree_hours_saved_per_1000_inr": 325.189,
+      "peak_heat_index_C": 49.251,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_plus",
+      "label": "Plus: Essential + smart auto-flush",
+      "cost_inr": 5800.0,
+      "annual_cost_inr": 1515.2,
+      "lifetime_years": 5.577,
+      "fan_power_w": 45.0,
+      "peak_op_C": 39.878,
+      "mean_night_op_C": 34.598,
+      "hours_over_limit": 471.833,
+      "night_hours_over_limit": 173.167,
+      "degree_hours_over_limit": 1829.933,
+      "peak_reduction_K": 3.163,
+      "night_reduction_K": 2.737,
+      "overheat_dh_cut_pct": 43.056,
+      "overheat_hours_cut_pct": 1.53,
+      "degree_hours_saved_per_1000_inr": 238.559,
+      "peak_heat_index_C": 47.924,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 13.432
+    },
+    {
+      "option": "bamboo_chik",
+      "label": "External bamboo chik on window",
+      "cost_inr": 1200.0,
+      "annual_cost_inr": 400.0,
+      "lifetime_years": 3.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 42.316,
+      "mean_night_op_C": 36.887,
+      "hours_over_limit": 479.167,
+      "night_hours_over_limit": 179.167,
+      "degree_hours_over_limit": 2930.73,
+      "peak_reduction_K": 0.726,
+      "night_reduction_K": 0.448,
+      "overheat_dh_cut_pct": 8.802,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": 235.704,
+      "peak_heat_index_C": 51.105,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "smart_flush",
+      "label": "Smart auto-flush (sensor-run fan + door louvre)",
+      "cost_inr": 2800.0,
+      "annual_cost_inr": 755.2,
+      "lifetime_years": 10.0,
+      "fan_power_w": 45.0,
+      "peak_op_C": 42.257,
+      "mean_night_op_C": 35.958,
+      "hours_over_limit": 476.333,
+      "night_hours_over_limit": 176.333,
+      "degree_hours_over_limit": 2665.335,
+      "peak_reduction_K": 0.785,
+      "night_reduction_K": 1.378,
+      "overheat_dh_cut_pct": 17.06,
+      "overheat_hours_cut_pct": 0.591,
+      "degree_hours_saved_per_1000_inr": 195.8,
+      "peak_heat_index_C": 50.385,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 15.009
+    },
+    {
+      "option": "bamboo_roof_shade",
+      "label": "Ventilated bamboo roof shade",
+      "cost_inr": 4200.0,
+      "annual_cost_inr": 1050.0,
+      "lifetime_years": 4.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 40.855,
+      "mean_night_op_C": 35.883,
+      "hours_over_limit": 476.0,
+      "night_hours_over_limit": 176.0,
+      "degree_hours_over_limit": 2402.207,
+      "peak_reduction_K": 2.186,
+      "night_reduction_K": 1.453,
+      "overheat_dh_cut_pct": 25.248,
+      "overheat_hours_cut_pct": 0.661,
+      "degree_hours_saved_per_1000_inr": 193.183,
+      "peak_heat_index_C": 49.594,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_pro",
+      "label": "Pro: Plus + terracotta cool ceiling",
+      "cost_inr": 16400.0,
+      "annual_cost_inr": 3120.933,
+      "lifetime_years": 8.527,
+      "fan_power_w": 45.0,
+      "peak_op_C": 37.637,
+      "mean_night_op_C": 32.795,
+      "hours_over_limit": 421.0,
+      "night_hours_over_limit": 128.833,
+      "degree_hours_over_limit": 993.393,
+      "peak_reduction_K": 5.405,
+      "night_reduction_K": 4.54,
+      "overheat_dh_cut_pct": 69.088,
+      "overheat_hours_cut_pct": 12.139,
+      "degree_hours_saved_per_1000_inr": 135.377,
+      "peak_heat_index_C": 46.506,
+      "water_l_per_day": 7.696,
+      "fan_h_per_day": 12.138
+    },
+    {
+      "option": "pkg_pro_hw",
+      "label": "Pro + heatwave mist roof",
+      "cost_inr": 20200.0,
+      "annual_cost_inr": 3663.79,
+      "lifetime_years": 8.191,
+      "fan_power_w": 45.0,
+      "peak_op_C": 35.693,
+      "mean_night_op_C": 31.797,
+      "hours_over_limit": 345.0,
+      "night_hours_over_limit": 77.5,
+      "degree_hours_over_limit": 481.525,
+      "peak_reduction_K": 7.348,
+      "night_reduction_K": 5.538,
+      "overheat_dh_cut_pct": 85.016,
+      "overheat_hours_cut_pct": 28.0,
+      "degree_hours_saved_per_1000_inr": 135.25,
+      "peak_heat_index_C": 44.596,
+      "water_l_per_day": 77.579,
+      "fan_h_per_day": 10.184
+    },
+    {
+      "option": "over_deck_insulation",
+      "label": "Over-deck roof insulation (50 mm XPS)",
+      "cost_inr": 7200.0,
+      "annual_cost_inr": 288.0,
+      "lifetime_years": 25.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 41.682,
+      "mean_night_op_C": 37.084,
+      "hours_over_limit": 479.167,
+      "night_hours_over_limit": 179.167,
+      "degree_hours_over_limit": 2933.373,
+      "peak_reduction_K": 1.359,
+      "night_reduction_K": 0.252,
+      "overheat_dh_cut_pct": 8.719,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": 38.917,
+      "peak_heat_index_C": 50.994,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    }
+  ],
+  "truth_table": [
+    {
+      "option": "baseline",
+      "label": "Existing room",
+      "cost_inr": 0.0,
+      "annual_cost_inr": 0.0,
+      "lifetime_years": NaN,
+      "fan_power_w": 0.0,
+      "peak_op_C": 43.037,
+      "mean_night_op_C": 37.335,
+      "hours_over_limit": 479.167,
+      "night_hours_over_limit": 179.167,
+      "degree_hours_over_limit": 3213.536,
+      "peak_reduction_K": 0.0,
+      "night_reduction_K": 0.0,
+      "overheat_dh_cut_pct": 0.0,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": NaN,
+      "peak_heat_index_C": 51.973,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "cool_roof",
+      "label": "Cool roof coating",
+      "cost_inr": 1800.0,
+      "annual_cost_inr": 360.0,
+      "lifetime_years": 5.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 41.137,
+      "mean_night_op_C": 36.072,
+      "hours_over_limit": 476.667,
+      "night_hours_over_limit": 176.667,
+      "degree_hours_over_limit": 2507.955,
+      "peak_reduction_K": 1.9,
+      "night_reduction_K": 1.263,
+      "overheat_dh_cut_pct": 21.957,
+      "overheat_hours_cut_pct": 0.522,
+      "degree_hours_saved_per_1000_inr": 391.99,
+      "peak_heat_index_C": 49.902,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_essential",
+      "label": "Essential: cool roof + bamboo chik",
+      "cost_inr": 3000.0,
+      "annual_cost_inr": 760.0,
+      "lifetime_years": 3.947,
+      "fan_power_w": 0.0,
+      "peak_op_C": 40.435,
+      "mean_night_op_C": 35.635,
+      "hours_over_limit": 474.833,
+      "night_hours_over_limit": 175.167,
+      "degree_hours_over_limit": 2233.182,
+      "peak_reduction_K": 2.602,
+      "night_reduction_K": 1.699,
+      "overheat_dh_cut_pct": 30.507,
+      "overheat_hours_cut_pct": 0.904,
+      "degree_hours_saved_per_1000_inr": 326.785,
+      "peak_heat_index_C": 49.259,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_plus",
+      "label": "Plus: Essential + smart auto-flush",
+      "cost_inr": 5800.0,
+      "annual_cost_inr": 1515.2,
+      "lifetime_years": 5.577,
+      "fan_power_w": 45.0,
+      "peak_op_C": 39.837,
+      "mean_night_op_C": 34.546,
+      "hours_over_limit": 471.667,
+      "night_hours_over_limit": 173.0,
+      "degree_hours_over_limit": 1808.5,
+      "peak_reduction_K": 3.2,
+      "night_reduction_K": 2.788,
+      "overheat_dh_cut_pct": 43.722,
+      "overheat_hours_cut_pct": 1.565,
+      "degree_hours_saved_per_1000_inr": 242.248,
+      "peak_heat_index_C": 47.842,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 13.423
+    },
+    {
+      "option": "bamboo_chik",
+      "label": "External bamboo chik on window",
+      "cost_inr": 1200.0,
+      "annual_cost_inr": 400.0,
+      "lifetime_years": 3.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 42.33,
+      "mean_night_op_C": 36.898,
+      "hours_over_limit": 479.167,
+      "night_hours_over_limit": 179.167,
+      "degree_hours_over_limit": 2937.898,
+      "peak_reduction_K": 0.706,
+      "night_reduction_K": 0.436,
+      "overheat_dh_cut_pct": 8.577,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": 229.699,
+      "peak_heat_index_C": 51.149,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "smart_flush",
+      "label": "Smart auto-flush (sensor-run fan + door louvre)",
+      "cost_inr": 2800.0,
+      "annual_cost_inr": 755.2,
+      "lifetime_years": 10.0,
+      "fan_power_w": 45.0,
+      "peak_op_C": 42.217,
+      "mean_night_op_C": 35.899,
+      "hours_over_limit": 476.167,
+      "night_hours_over_limit": 176.167,
+      "degree_hours_over_limit": 2641.145,
+      "peak_reduction_K": 0.819,
+      "night_reduction_K": 1.436,
+      "overheat_dh_cut_pct": 17.812,
+      "overheat_hours_cut_pct": 0.626,
+      "degree_hours_saved_per_1000_inr": 204.426,
+      "peak_heat_index_C": 50.307,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 14.959
+    },
+    {
+      "option": "bamboo_roof_shade",
+      "label": "Ventilated bamboo roof shade",
+      "cost_inr": 4200.0,
+      "annual_cost_inr": 1050.0,
+      "lifetime_years": 4.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 40.82,
+      "mean_night_op_C": 35.861,
+      "hours_over_limit": 475.833,
+      "night_hours_over_limit": 175.833,
+      "degree_hours_over_limit": 2390.623,
+      "peak_reduction_K": 2.217,
+      "night_reduction_K": 1.474,
+      "overheat_dh_cut_pct": 25.608,
+      "overheat_hours_cut_pct": 0.696,
+      "degree_hours_saved_per_1000_inr": 195.932,
+      "peak_heat_index_C": 49.587,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_pro",
+      "label": "Pro: Plus + terracotta cool ceiling",
+      "cost_inr": 16400.0,
+      "annual_cost_inr": 3120.933,
+      "lifetime_years": 8.527,
+      "fan_power_w": 45.0,
+      "peak_op_C": 37.596,
+      "mean_night_op_C": 32.752,
+      "hours_over_limit": 418.667,
+      "night_hours_over_limit": 126.833,
+      "degree_hours_over_limit": 976.811,
+      "peak_reduction_K": 5.441,
+      "night_reduction_K": 4.582,
+      "overheat_dh_cut_pct": 69.603,
+      "overheat_hours_cut_pct": 12.626,
+      "degree_hours_saved_per_1000_inr": 136.386,
+      "peak_heat_index_C": 46.462,
+      "water_l_per_day": 7.654,
+      "fan_h_per_day": 12.104
+    },
+    {
+      "option": "pkg_pro_hw",
+      "label": "Pro + heatwave mist roof",
+      "cost_inr": 20200.0,
+      "annual_cost_inr": 3663.79,
+      "lifetime_years": 8.191,
+      "fan_power_w": 45.0,
+      "peak_op_C": 35.644,
+      "mean_night_op_C": 31.756,
+      "hours_over_limit": 341.833,
+      "night_hours_over_limit": 75.333,
+      "degree_hours_over_limit": 466.848,
+      "peak_reduction_K": 7.393,
+      "night_reduction_K": 5.579,
+      "overheat_dh_cut_pct": 85.472,
+      "overheat_hours_cut_pct": 28.661,
+      "degree_hours_saved_per_1000_inr": 135.975,
+      "peak_heat_index_C": 44.54,
+      "water_l_per_day": 77.518,
+      "fan_h_per_day": 10.143
+    },
+    {
+      "option": "over_deck_insulation",
+      "label": "Over-deck roof insulation (50 mm XPS)",
+      "cost_inr": 7200.0,
+      "annual_cost_inr": 288.0,
+      "lifetime_years": 25.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 41.654,
+      "mean_night_op_C": 37.068,
+      "hours_over_limit": 479.167,
+      "night_hours_over_limit": 179.167,
+      "degree_hours_over_limit": 2924.774,
+      "peak_reduction_K": 1.383,
+      "night_reduction_K": 0.267,
+      "overheat_dh_cut_pct": 8.986,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": 40.106,
+      "peak_heat_index_C": 50.999,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    }
+  ],
+  "same_ranking_as_truth": true,
+  "typical_may_table": [
+    {
+      "option": "baseline",
+      "label": "Existing room",
+      "cost_inr": 0.0,
+      "annual_cost_inr": 0.0,
+      "lifetime_years": NaN,
+      "fan_power_w": 0.0,
+      "peak_op_C": 37.288,
+      "mean_night_op_C": 34.136,
+      "hours_over_limit": 312.0,
+      "night_hours_over_limit": 117.0,
+      "degree_hours_over_limit": 898.781,
+      "peak_reduction_K": 0.0,
+      "night_reduction_K": 0.0,
+      "overheat_dh_cut_pct": 0.0,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": NaN,
+      "peak_heat_index_C": 45.876,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "cool_roof",
+      "label": "Cool roof coating",
+      "cost_inr": 1800.0,
+      "annual_cost_inr": 360.0,
+      "lifetime_years": 5.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 35.42,
+      "mean_night_op_C": 32.88,
+      "hours_over_limit": 282.333,
+      "night_hours_over_limit": 102.167,
+      "degree_hours_over_limit": 457.236,
+      "peak_reduction_K": 1.868,
+      "night_reduction_K": 1.256,
+      "overheat_dh_cut_pct": 49.127,
+      "overheat_hours_cut_pct": 9.509,
+      "degree_hours_saved_per_1000_inr": 245.302,
+      "peak_heat_index_C": 43.522,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_essential",
+      "label": "Essential: cool roof + bamboo chik",
+      "cost_inr": 3000.0,
+      "annual_cost_inr": 760.0,
+      "lifetime_years": 3.947,
+      "fan_power_w": 0.0,
+      "peak_op_C": 34.702,
+      "mean_night_op_C": 32.429,
+      "hours_over_limit": 238.167,
+      "night_hours_over_limit": 83.167,
+      "degree_hours_over_limit": 297.769,
+      "peak_reduction_K": 2.586,
+      "night_reduction_K": 1.707,
+      "overheat_dh_cut_pct": 66.87,
+      "overheat_hours_cut_pct": 23.665,
+      "degree_hours_saved_per_1000_inr": 200.337,
+      "peak_heat_index_C": 42.387,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "bamboo_chik",
+      "label": "External bamboo chik on window",
+      "cost_inr": 1200.0,
+      "annual_cost_inr": 400.0,
+      "lifetime_years": 3.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 36.552,
+      "mean_night_op_C": 33.685,
+      "hours_over_limit": 308.5,
+      "night_hours_over_limit": 115.333,
+      "degree_hours_over_limit": 715.594,
+      "peak_reduction_K": 0.736,
+      "night_reduction_K": 0.451,
+      "overheat_dh_cut_pct": 20.382,
+      "overheat_hours_cut_pct": 1.122,
+      "degree_hours_saved_per_1000_inr": 152.655,
+      "peak_heat_index_C": 44.692,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "pkg_plus",
+      "label": "Plus: Essential + smart auto-flush",
+      "cost_inr": 5800.0,
+      "annual_cost_inr": 1515.2,
+      "lifetime_years": 5.577,
+      "fan_power_w": 45.0,
+      "peak_op_C": 34.245,
+      "mean_night_op_C": 31.653,
+      "hours_over_limit": 174.833,
+      "night_hours_over_limit": 46.333,
+      "degree_hours_over_limit": 176.729,
+      "peak_reduction_K": 3.043,
+      "night_reduction_K": 2.483,
+      "overheat_dh_cut_pct": 80.337,
+      "overheat_hours_cut_pct": 43.964,
+      "degree_hours_saved_per_1000_inr": 124.492,
+      "peak_heat_index_C": 41.735,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 12.91
+    },
+    {
+      "option": "bamboo_roof_shade",
+      "label": "Ventilated bamboo roof shade",
+      "cost_inr": 4200.0,
+      "annual_cost_inr": 1050.0,
+      "lifetime_years": 4.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 35.102,
+      "mean_night_op_C": 32.667,
+      "hours_over_limit": 266.333,
+      "night_hours_over_limit": 94.167,
+      "degree_hours_over_limit": 387.651,
+      "peak_reduction_K": 2.185,
+      "night_reduction_K": 1.469,
+      "overheat_dh_cut_pct": 56.869,
+      "overheat_hours_cut_pct": 14.637,
+      "degree_hours_saved_per_1000_inr": 121.698,
+      "peak_heat_index_C": 43.131,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    },
+    {
+      "option": "smart_flush",
+      "label": "Smart auto-flush (sensor-run fan + door louvre)",
+      "cost_inr": 2800.0,
+      "annual_cost_inr": 755.2,
+      "lifetime_years": 10.0,
+      "fan_power_w": 45.0,
+      "peak_op_C": 36.644,
+      "mean_night_op_C": 33.02,
+      "hours_over_limit": 275.333,
+      "night_hours_over_limit": 96.5,
+      "degree_hours_over_limit": 602.455,
+      "peak_reduction_K": 0.644,
+      "night_reduction_K": 1.116,
+      "overheat_dh_cut_pct": 32.97,
+      "overheat_hours_cut_pct": 11.752,
+      "degree_hours_saved_per_1000_inr": 105.831,
+      "peak_heat_index_C": 44.927,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 17.295
+    },
+    {
+      "option": "pkg_pro",
+      "label": "Pro: Plus + terracotta cool ceiling",
+      "cost_inr": 16400.0,
+      "annual_cost_inr": 3120.933,
+      "lifetime_years": 8.527,
+      "fan_power_w": 45.0,
+      "peak_op_C": 33.632,
+      "mean_night_op_C": 30.99,
+      "hours_over_limit": 130.5,
+      "night_hours_over_limit": 21.333,
+      "degree_hours_over_limit": 93.686,
+      "peak_reduction_K": 3.656,
+      "night_reduction_K": 3.146,
+      "overheat_dh_cut_pct": 89.576,
+      "overheat_hours_cut_pct": 58.173,
+      "degree_hours_saved_per_1000_inr": 49.091,
+      "peak_heat_index_C": 41.321,
+      "water_l_per_day": 2.507,
+      "fan_h_per_day": 12.09
+    },
+    {
+      "option": "pkg_pro_hw",
+      "label": "Pro + heatwave mist roof",
+      "cost_inr": 20200.0,
+      "annual_cost_inr": 3663.79,
+      "lifetime_years": 8.191,
+      "fan_power_w": 45.0,
+      "peak_op_C": 32.637,
+      "mean_night_op_C": 30.465,
+      "hours_over_limit": 49.167,
+      "night_hours_over_limit": 3.0,
+      "degree_hours_over_limit": 13.624,
+      "peak_reduction_K": 4.651,
+      "night_reduction_K": 3.671,
+      "overheat_dh_cut_pct": 98.484,
+      "overheat_hours_cut_pct": 84.241,
+      "degree_hours_saved_per_1000_inr": 43.82,
+      "peak_heat_index_C": 40.264,
+      "water_l_per_day": 41.126,
+      "fan_h_per_day": 11.013
+    },
+    {
+      "option": "over_deck_insulation",
+      "label": "Over-deck roof insulation (50 mm XPS)",
+      "cost_inr": 7200.0,
+      "annual_cost_inr": 288.0,
+      "lifetime_years": 25.0,
+      "fan_power_w": 0.0,
+      "peak_op_C": 35.876,
+      "mean_night_op_C": 33.785,
+      "hours_over_limit": 312.0,
+      "night_hours_over_limit": 117.0,
+      "degree_hours_over_limit": 721.284,
+      "peak_reduction_K": 1.412,
+      "night_reduction_K": 0.351,
+      "overheat_dh_cut_pct": 19.749,
+      "overheat_hours_cut_pct": 0.0,
+      "degree_hours_saved_per_1000_inr": 24.652,
+      "peak_heat_index_C": 44.461,
+      "water_l_per_day": 0.0,
+      "fan_h_per_day": 0.0
+    }
+  ],
+  "bootstrap": {
+    "n_boot": 60,
+    "share_same_top": 1.0,
+    "share_same_order": 0.23333333333333334,
+    "top1_share": {
+      "cool_roof": 1.0
+    },
+    "reference_ranking": [
+      "cool_roof",
+      "pkg_essential",
+      "pkg_plus",
+      "bamboo_chik",
+      "smart_flush",
+      "bamboo_roof_shade",
+      "pkg_pro",
+      "pkg_pro_hw",
+      "over_deck_insulation"
+    ],
+    "spread": {
+      "peak_reduction_K": [
+        {
+          "option": "bamboo_chik",
+          "p05": 0.643,
+          "median": 0.729,
+          "p95": 0.825
+        },
+        {
+          "option": "bamboo_roof_shade",
+          "p05": 2.001,
+          "median": 2.193,
+          "p95": 2.385
+        },
+        {
+          "option": "baseline",
+          "p05": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        {
+          "option": "cool_roof",
+          "p05": 1.766,
+          "median": 1.874,
+          "p95": 1.997
+        },
+        {
+          "option": "over_deck_insulation",
+          "p05": 1.233,
+          "median": 1.356,
+          "p95": 1.521
+        },
+        {
+          "option": "pkg_essential",
+          "p05": 2.475,
+          "median": 2.575,
+          "p95": 2.737
+        },
+        {
+          "option": "pkg_plus",
+          "p05": 3.086,
+          "median": 3.158,
+          "p95": 3.258
+        },
+        {
+          "option": "pkg_pro",
+          "p05": 5.34,
+          "median": 5.409,
+          "p95": 5.467
+        },
+        {
+          "option": "pkg_pro_hw",
+          "p05": 7.1,
+          "median": 7.389,
+          "p95": 7.618
+        },
+        {
+          "option": "smart_flush",
+          "p05": 0.726,
+          "median": 0.795,
+          "p95": 0.83
+        }
+      ],
+      "overheat_hours_cut_pct": [
+        {
+          "option": "bamboo_chik",
+          "p05": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        {
+          "option": "bamboo_roof_shade",
+          "p05": 0.452,
+          "median": 0.661,
+          "p95": 0.87
+        },
+        {
+          "option": "baseline",
+          "p05": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        {
+          "option": "cool_roof",
+          "p05": 0.346,
+          "median": 0.487,
+          "p95": 0.73
+        },
+        {
+          "option": "over_deck_insulation",
+          "p05": 0.0,
+          "median": 0.0,
+          "p95": 0.139
+        },
+        {
+          "option": "pkg_essential",
+          "p05": 0.696,
+          "median": 0.87,
+          "p95": 1.08
+        },
+        {
+          "option": "pkg_plus",
+          "p05": 1.461,
+          "median": 1.53,
+          "p95": 1.67
+        },
+        {
+          "option": "pkg_pro",
+          "p05": 10.816,
+          "median": 12.209,
+          "p95": 13.294
+        },
+        {
+          "option": "pkg_pro_hw",
+          "p05": 24.969,
+          "median": 28.243,
+          "p95": 31.515
+        },
+        {
+          "option": "smart_flush",
+          "p05": 0.557,
+          "median": 0.591,
+          "p95": 0.661
+        }
+      ],
+      "overheat_dh_cut_pct": [
+        {
+          "option": "bamboo_chik",
+          "p05": 7.853,
+          "median": 8.863,
+          "p95": 9.981
+        },
+        {
+          "option": "bamboo_roof_shade",
+          "p05": 23.003,
+          "median": 25.305,
+          "p95": 27.681
+        },
+        {
+          "option": "baseline",
+          "p05": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        {
+          "option": "cool_roof",
+          "p05": 20.342,
+          "median": 21.654,
+          "p95": 23.193
+        },
+        {
+          "option": "over_deck_insulation",
+          "p05": 8.021,
+          "median": 8.707,
+          "p95": 9.894
+        },
+        {
+          "option": "pkg_essential",
+          "p05": 28.924,
+          "median": 30.138,
+          "p95": 32.239
+        },
+        {
+          "option": "pkg_plus",
+          "p05": 42.672,
+          "median": 43.079,
+          "p95": 43.668
+        },
+        {
+          "option": "pkg_pro",
+          "p05": 68.076,
+          "median": 69.204,
+          "p95": 69.911
+        },
+        {
+          "option": "pkg_pro_hw",
+          "p05": 83.056,
+          "median": 85.326,
+          "p95": 87.114
+        },
+        {
+          "option": "smart_flush",
+          "p05": 15.626,
+          "median": 17.24,
+          "p95": 18.25
+        }
+      ],
+      "night_reduction_K": [
+        {
+          "option": "bamboo_chik",
+          "p05": 0.398,
+          "median": 0.451,
+          "p95": 0.512
+        },
+        {
+          "option": "bamboo_roof_shade",
+          "p05": 1.319,
+          "median": 1.458,
+          "p95": 1.603
+        },
+        {
+          "option": "baseline",
+          "p05": 0.0,
+          "median": 0.0,
+          "p95": 0.0
+        },
+        {
+          "option": "cool_roof",
+          "p05": 1.166,
+          "median": 1.245,
+          "p95": 1.344
+        },
+        {
+          "option": "over_deck_insulation",
+          "p05": 0.211,
+          "median": 0.249,
+          "p95": 0.312
+        },
+        {
+          "option": "pkg_essential",
+          "p05": 1.601,
+          "median": 1.68,
+          "p95": 1.804
+        },
+        {
+          "option": "pkg_plus",
+          "p05": 2.71,
+          "median": 2.74,
+          "p95": 2.773
+        },
+        {
+          "option": "pkg_pro",
+          "p05": 4.434,
+          "median": 4.554,
+          "p95": 4.635
+        },
+        {
+          "option": "pkg_pro_hw",
+          "p05": 5.391,
+          "median": 5.548,
+          "p95": 5.689
+        },
+        {
+          "option": "smart_flush",
+          "p05": 1.256,
+          "median": 1.391,
+          "p95": 1.482
+        }
+      ],
+      "degree_hours_saved_per_1000_inr": [
+        {
+          "option": "bamboo_chik",
+          "p05": 210.492,
+          "median": 237.143,
+          "p95": 267.405
+        },
+        {
+          "option": "bamboo_roof_shade",
+          "p05": 176.171,
+          "median": 193.632,
+          "p95": 211.748
+        },
+        {
+          "option": "baseline",
+          "p05": NaN,
+          "median": NaN,
+          "p95": NaN
+        },
+        {
+          "option": "cool_roof",
+          "p05": 363.264,
+          "median": 386.674,
+          "p95": 414.072
+        },
+        {
+          "option": "over_deck_insulation",
+          "p05": 35.801,
+          "median": 38.876,
+          "p95": 44.16
+        },
+        {
+          "option": "pkg_essential",
+          "p05": 309.827,
+          "median": 323.029,
+          "p95": 345.138
+        },
+        {
+          "option": "pkg_plus",
+          "p05": 236.395,
+          "median": 238.79,
+          "p95": 241.961
+        },
+        {
+          "option": "pkg_pro",
+          "p05": 133.412,
+          "median": 135.63,
+          "p95": 137.155
+        },
+        {
+          "option": "pkg_pro_hw",
+          "p05": 132.204,
+          "median": 135.721,
+          "p95": 138.554
+        },
+        {
+          "option": "smart_flush",
+          "p05": 179.362,
+          "median": 197.949,
+          "p95": 209.274
+        }
+      ]
+    }
+  },
+  "economics": {
+    "ac": {
+      "capital_inr": 40000.0,
+      "energy_inr": 76800.0,
+      "upkeep_inr": 10000.0,
+      "total_inr": 126800.0,
+      "kwh_per_year": 960.0,
+      "added_load_kw": 1.0
+    },
+    "packages": {
+      "pkg_essential": {
+        "capital_inr": 3000,
+        "energy_inr": 0.0,
+        "upkeep_inr": 5400.0,
+        "total_inr": 8400.0,
+        "kwh_per_year": 0.0,
+        "added_load_kw": 0.0
+      },
+      "pkg_plus": {
+        "capital_inr": 5800,
+        "energy_inr": 4752.0,
+        "upkeep_inr": 5400.0,
+        "total_inr": 15952.0,
+        "kwh_per_year": 59.4,
+        "added_load_kw": 0.045
+      },
+      "pkg_pro": {
+        "capital_inr": 16400,
+        "energy_inr": 8976.0,
+        "upkeep_inr": 8400.0,
+        "total_inr": 33776.0,
+        "kwh_per_year": 112.19999999999999,
+        "added_load_kw": 0.045
+      },
+      "pkg_pro_hw": {
+        "capital_inr": 20200,
+        "energy_inr": 8976.0,
+        "upkeep_inr": 12200.0,
+        "total_inr": 41376.0,
+        "kwh_per_year": 112.19999999999999,
+        "added_load_kw": 0.045
+      }
+    },
+    "ac_assumptions": {
+      "unit_cost_inr": 32000.0,
+      "install_and_wiring_inr": 8000.0,
+      "avg_power_kw": 1.0,
+      "hours_per_night": 8,
+      "nights_per_year": 120,
+      "service_inr_per_year": 1000.0,
+      "tariff_inr_per_kwh": 8.0,
+      "years": 10
+    }
+  },
+  "catalogue": [
+    {
+      "name": "cool_roof",
+      "label": "Cool roof coating",
+      "cost_inr": 1800,
+      "lifetime_years": 5,
+      "how_it_works": "High-reflectance white coating; roof solar absorptance falls from ~0.75 to ~0.30 (aged).",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "bamboo_roof_shade",
+      "label": "Ventilated bamboo roof shade",
+      "cost_inr": 4200,
+      "lifetime_years": 4,
+      "how_it_works": "Bamboo mats on a light frame 0.5 m above the slab; blocks ~70 % of sun, air gap vents the heat.",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "bamboo_chik",
+      "label": "External bamboo chik on window",
+      "cost_inr": 1200,
+      "lifetime_years": 3,
+      "how_it_works": "Outside blind stops ~60 % of direct sun before it reaches the glass.",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "smart_flush",
+      "label": "Smart auto-flush (sensor-run fan + door louvre)",
+      "cost_inr": 2800,
+      "lifetime_years": 10,
+      "how_it_works": "300 mm exhaust fan switched by the controller whenever outdoor air is at least 1 K cooler than the room, with a louvred door transom; ~8 air changes per hour.",
+      "fan_power_w": 45.0
+    },
+    {
+      "name": "over_deck_insulation",
+      "label": "Over-deck roof insulation (50 mm XPS)",
+      "cost_inr": 7200,
+      "lifetime_years": 25,
+      "how_it_works": "Insulation board under a protective screed adds ~1.5 m2K/W to the roof.",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "cool_ceiling",
+      "label": "Terracotta cool ceiling over the bed",
+      "cost_inr": 10600,
+      "lifetime_years": 12,
+      "how_it_works": "6 m2 terracotta radiant panel on an insulating backing under the slab, with water from a shared rooftop evaporative cooler (outdoor wet-bulb + 3 K). No compressor, no refrigerant; the water is never colder than the wet-bulb, so the panel stays above the dew point and cannot drip.",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "mist_roof",
+      "label": "Solar mist roof (heatwave add-on)",
+      "cost_inr": 3800,
+      "lifetime_years": 7,
+      "how_it_works": "Solar DC pump mists the cool roof in pulses while the sun is on it; evaporation outside the room pulls heat from the slab. Uses ~40 L of water per room on sunny days.",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "pkg_essential",
+      "label": "Essential: cool roof + bamboo chik",
+      "cost_inr": 3000,
+      "lifetime_years": 3.9473684210526314,
+      "how_it_works": "Cool roof coating + External bamboo chik on window",
+      "fan_power_w": 0.0
+    },
+    {
+      "name": "pkg_plus",
+      "label": "Plus: Essential + smart auto-flush",
+      "cost_inr": 5800,
+      "lifetime_years": 5.576923076923077,
+      "how_it_works": "Cool roof coating + External bamboo chik on window + Smart auto-flush (sensor-run fan + door louvre)",
+      "fan_power_w": 45.0
+    },
+    {
+      "name": "pkg_pro",
+      "label": "Pro: Plus + terracotta cool ceiling",
+      "cost_inr": 16400,
+      "lifetime_years": 8.52686308492201,
+      "how_it_works": "Cool roof coating + External bamboo chik on window + Smart auto-flush (sensor-run fan + door louvre) + Terracotta cool ceiling over the bed",
+      "fan_power_w": 45.0
+    },
+    {
+      "name": "pkg_pro_hw",
+      "label": "Pro + heatwave mist roof",
+      "cost_inr": 20200,
+      "lifetime_years": 8.190770418999808,
+      "how_it_works": "Cool roof coating + External bamboo chik on window + Smart auto-flush (sensor-run fan + door louvre) + Terracotta cool ceiling over the bed + Solar mist roof (heatwave add-on)",
+      "fan_power_w": 45.0
+    }
+  ]
+}

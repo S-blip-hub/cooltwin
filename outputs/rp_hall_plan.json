@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "name": "Older blocks A-D",
+   "floors": 3,
+   "rooms": {
+    "single": 307,
+    "double": 22
+   }
+  },
+  {
+   "name": "Newer block E",
+   "floors": 4,
+   "rooms": {
+    "triple": 160
+   }
+  }
+ ],
+ "rooms": 489,
+ "top_rooms": 150,
+ "top_beds": 237,
+ "flush_rooms": 224,
+ "rows": [
+  [
+   "Sensor kits (2, rotated block by block)",
+   2,
+   20000,
+   40000
+  ],
+  [
+   "Cool roof coating on the whole roof (m²)",
+   3132,
+   150,
+   469800
+  ],
+  [
+   "Bamboo chiks on west/south windows",
+   324,
+   1200,
+   388800
+  ],
+  [
+   "Smart auto-flush: top-floor + west-facing upper rooms",
+   224,
+   2800,
+   627200
+  ],
+  [
+   "Terracotta cool ceiling, one per top-floor bed",
+   237,
+   6600,
+   1564200
+  ],
+  [
+   "Shared rooftop evaporative coolers (share per bed)",
+   237,
+   4000,
+   948000
+  ]
+ ],
+ "total": 4038000,
+ "essential_plus_only": 1525800,
+ "ac_rooms": 224,
+ "ac_capital": 8960000,
+ "ac_energy_yr": 1720320.0,
+ "ac_load_kw": 224.0
+}
