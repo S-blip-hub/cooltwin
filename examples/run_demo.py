@@ -57,7 +57,7 @@ def main() -> None:
 
     table = compare_retrofits(log[["t_out", "solar"]], result.params)
     table.round(3).to_csv(OUT / "retrofit_ranking.csv")
-    print("\n", table[["cost_inr", "peak_C", "peak_reduction_K", "degree_hours_saved_per_1000_inr"]].round(2))
+    print("\n", table[["cost_inr", "peak_op_C", "peak_reduction_K", "overheat_dh_cut_pct", "degree_hours_saved_per_1000_inr"]].round(2))
 
     # Individual parameters are not uniquely identifiable from temperature
     # alone, so check whether the twin still ranks retrofits the same way as
