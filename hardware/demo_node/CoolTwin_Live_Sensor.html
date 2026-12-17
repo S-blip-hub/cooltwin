@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoolTwin live sensor</title>
+<style>
+:root{--bg:#0b1a30;--panel:#112441;--line:#24406a;--ink:#eef3fb;--ink2:#9fb3d1;--air:#5aa2ff;--ceil:#ff8a4c;--hum:#2fc79f;--warn:#ffb54c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 28px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font:800 clamp(28px,3.4vw,44px)/1.05 Inter,"Segoe UI",sans-serif;letter-spacing:-.02em}
+h1 span{color:var(--air)}
+.sub{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Inter,"Segoe UI",sans-serif;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer;border:1px solid var(--air);background:transparent;color:var(--ink)}
+button.main{background:var(--air);color:#04122a;border-color:var(--air)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.status{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--panel);color:var(--ink2);font-size:15px}
+.status.ok{color:#bff3df;background:#0e3a35}
+.status.practice{color:#2a1700;background:var(--warn);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.tile{background:var(--panel);border-radius:16px;padding:16px 18px;border-top:5px solid var(--c)}
+.tile .k{color:var(--ink2);font-size:15px}
+.tile .v{font:800 clamp(44px,6.2vw,84px)/1 Inter,"Segoe UI",sans-serif;letter-spacing:-.03em;margin:8px 0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:.42em;font-weight:700;color:var(--ink2);margin-left:4px}
+.tile .n{color:var(--ink2);font-size:14px}
+.chart{background:var(--panel);border-radius:16px;margin-top:14px;padding:12px 14px}
+.chart h2{margin:0 0 4px;font-size:17px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink2);font-size:14px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#plot{width:100%;height:300px;display:block}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;color:var(--ink2);font-size:14.5px}
+.how b{color:var(--ink)}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+  <div><h1>Cool<span>Twin</span> live sensor</h1><p class="sub">Room air and ceiling slab, read every 2 seconds by the CoolTwin node</p></div>
+  <div class="btns"><button class="main" id="connect">Connect sensor</button><button id="practice">Practice mode</button><button id="stop" disabled>Stop</button></div>
+</header>
+<div class="status" id="status">Plug the sensor into a USB port, then press "Connect sensor" and pick its port (often "USB Serial", "CP210x" or "CH340").</div>
+<section class="tiles">
+  <div class="tile" style="--c:var(--air)"><div class="k">Room air</div><div class="v" id="vAir">–<small>°C</small></div><div class="n">SHT40 / DHT22 at head height</div></div>
+  <div class="tile" style="--c:var(--ceil)"><div class="k">Ceiling slab</div><div class="v" id="vCeil">–<small>°C</small></div><div class="n">DS18B20 probe taped to the slab</div></div>
+  <div class="tile" style="--c:#c8d3e6"><div class="k">Feels like</div><div class="v" id="vOp">–<small>°C</small></div><div class="n">(air + ceiling) ÷ 2, the operative temperature the twin uses</div></div>
+  <div class="tile" style="--c:var(--hum)"><div class="k">Humidity</div><div class="v" id="vRh">–<small>%</small></div><div class="n">relative humidity of the room air</div></div>
+</section>
+<section class="chart"><h2>Last 10 minutes</h2>
+  <div class="legend"><span><i style="background:var(--air)"></i>room air</span><span><i style="background:var(--ceil)"></i>ceiling slab</span></div>
+  <svg id="plot" role="img" aria-label="Room air and ceiling temperature over the last 10 minutes"></svg>
+</section>
+<section class="how">
+  <div><b>What you are seeing.</b> In a hostel room this node logs the air and the hot ceiling slab every 10 minutes for three weeks. Those readings calibrate the room's digital twin.</div>
+  <div><b>Try it.</b> Hold the steel probe in your hand and watch the orange line rise; breathe on the air sensor and the humidity jumps.</div>
+  <div><b>Why two sensors?</b> Air alone cannot tell heat from the roof apart from heat through walls and windows. The ceiling probe can, which makes the twin's predictions far more accurate.</div>
+</section>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const MAXN = 300;                 // 10 minutes at one reading every 2 s
+let data = [], port = null, reader = null, timer = null, mode = 'idle';
+
+function setStatus(text, kind) { const s = $('status'); s.textContent = text; s.className = 'status' + (kind ? ' ' + kind : ''); }
+function show(id, v, unit, dp) { $(id).innerHTML = (v == null ? '–' : v.toFixed(dp)) + '<small>' + unit + '</small>'; }
+
+function add(r) {
+  r.t = Date.now(); data.push(r); if (data.length > MAXN) data.shift();
+  show('vAir', r.room, '°C', 1); show('vCeil', r.ceil, '°C', 1); show('vRh', r.rh, '%', 0);
+  const op = r.room != null && r.ceil != null ? (r.room + r.ceil) / 2 : r.room;
+  show('vOp', op, '°C', 1); draw();
+}
+
+function parse(line) {
+  line = line.trim(); if (!line) return;
+  if (line.startsWith('#')) { if (mode === 'serial') setStatus('Sensor says: ' + line.slice(1).trim(), 'ok'); return; }
+  const r = { room: null, ceil: null, rh: null };
+  for (const part of line.split(',')) {
+    const [k, v] = part.split(':'); const x = parseFloat(v);
+    if (!isFinite(x)) continue;
+    if (k === 'room_c') r.room = x; else if (k === 'ceiling_c') r.ceil = x; else if (k === 'rh_pct') r.rh = x;
+  }
+  if (r.room != null || r.ceil != null) add(r);
+}
+
+function draw() {
+  const s = $('plot'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const vals = data.flatMap(d => [d.room, d.ceil]).filter(v => v != null);
+  if (!vals.length) { s.innerHTML = ''; return; }
+  let lo = Math.min(...vals), hi = Math.max(...vals); const mid = (lo + hi) / 2;
+  if (hi - lo < 4) { lo = mid - 2; hi = mid + 2; } lo = Math.floor(lo - .5); hi = Math.ceil(hi + .5);
+  const m = { l: 44, r: 10, t: 10, b: 22 }, t1 = Date.now(), t0 = t1 - MAXN * 2000;
+  const X = t => m.l + (W - m.l - m.r) * (t - t0) / (t1 - t0), Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  let g = '';
+  const step = hi - lo > 12 ? 4 : hi - lo > 6 ? 2 : 1;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#24406a"/><text x="${m.l - 8}" y="${Y(v) + 5}" text-anchor="end" font-size="14" fill="#9fb3d1">${v}°</text>`;
+  for (let k = 0; k <= 10; k += 2) g += `<text x="${X(t1 - k * 60000)}" y="${H - 4}" text-anchor="${k ? 'middle' : 'end'}" font-size="13" fill="#9fb3d1">${k ? '−' + k + ' min' : 'now'}</text>`;
+  const path = key => { let d = '', pen = false; for (const p of data) { if (p[key] == null) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p[key]).toFixed(1); pen = true; } return d; };
+  g += `<path d="${path('room')}" fill="none" stroke="#5aa2ff" stroke-width="3" stroke-linejoin="round"/>`;
+  g += `<path d="${path('ceil')}" fill="none" stroke="#ff8a4c" stroke-width="3" stroke-linejoin="round"/>`;
+  s.innerHTML = g;
+}
+new ResizeObserver(draw).observe($('plot'));
+
+async function connect() {
+  if (!('serial' in navigator)) { setStatus('This browser cannot talk to USB devices. Open this file in Google Chrome or Microsoft Edge, or use Arduino IDE > Tools > Serial Plotter.'); return; }
+  try {
+    stopAll();
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    mode = 'serial'; data = []; $('stop').disabled = false;
+    setStatus('Connected. Waiting for the first reading (about 2 seconds)…', 'ok');
+    const decoder = new TextDecoderStream(); port.readable.pipeTo(decoder.writable).catch(() => {});
+    reader = decoder.readable.getReader(); let buf = '';
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += value; const lines = buf.split(/\r?\n/); buf = lines.pop();
+      for (const l of lines) { parse(l); if (mode === 'serial' && data.length) setStatus('Connected: live readings from the CoolTwin node', 'ok'); }
+    }
+  } catch (e) {
+    if (mode === 'serial') setStatus('The connection stopped: ' + e.message + '. Check the cable and press Connect again.');
+    else if (e.name !== 'NotFoundError') setStatus('Could not open the port: ' + e.message + '. Close the Arduino Serial Monitor if it is open, then try again.');
+  }
+}
+
+function startPractice() {
+  stopAll(); mode = 'practice'; data = []; $('stop').disabled = false;
+  setStatus('PRACTICE MODE: simulated readings, no sensor connected. Use this only to rehearse.', 'practice');
+  let room = 25.4, ceil = 27.1, rh = 61, k = 0;
+  const tick = () => { k++; room += (Math.sin(k / 40) * .02) + (Math.random() - .5) * .06; ceil += (Math.sin(k / 55) * .03) + (Math.random() - .5) * .04; rh += (Math.random() - .5) * .4; parse(`room_c:${room.toFixed(2)},rh_pct:${rh.toFixed(1)},ceiling_c:${ceil.toFixed(2)}`); };
+  tick(); timer = setInterval(tick, 2000);
+}
+
+async function stopAll() {
+  if (timer) { clearInterval(timer); timer = null; }
+  const p = port; port = null;
+  if (reader) { try { await reader.cancel(); } catch (e) {} reader = null; }
+  if (p) { try { await p.close(); } catch (e) {} }
+  if (mode !== 'idle') setStatus('Stopped. Press "Connect sensor" to start again.');
+  mode = 'idle'; $('stop').disabled = true;
+}
+
+$('connect').addEventListener('click', connect);
+$('practice').addEventListener('click', startPractice);
+$('stop').addEventListener('click', stopAll);
+window.__parse = parse;   // used for testing
+}
+</script>
+</body></html>
