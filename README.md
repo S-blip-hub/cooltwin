@@ -96,6 +96,10 @@ outputs/    study results, poster figures, sample sensor log
 tests/
 ```
 
+## Ask CoolTwin (LLM + retrieval) and the ML surrogate
+
+`assistant/` answers questions about the project in plain English. It finds the right passages with hybrid search (BM25 + embeddings), lets a language model call the CoolTwin simulator for any number it needs, refuses questions the documents do not cover, and checks each citation and figure in the answer. `ml/` holds a gradient-boosting surrogate that screens a room in about 0.14 ms. See [`assistant/README.md`](assistant/README.md) and [`ml/README.md`](ml/README.md) for methods, results and limits.
+
 ## Next: the measured pilot
 
 A ₹5 lakh pilot: five kits and 48 retrofitted rooms in RP Hall, next to untreated control rooms, measured through the 2027 pre-monsoon, with an open report in July 2027. Targets: twin error under 0.5 °C, 40 % less overheating with ESSENTIAL and 65 % with PRO.

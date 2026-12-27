@@ -1,0 +1,6 @@
+# Extra packages for assistant/ and ml/ (the core engine needs only requirements.txt)
+-r requirements.txt
+scikit-learn>=1.4
+wordllama>=0.4
+tokenizers<1   # wordllama 0.4 uses the pre-1.0 tokenizer interface
+pytest>=7
