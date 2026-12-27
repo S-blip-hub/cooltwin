@@ -1,0 +1,763 @@
+<<page 2>>
+CoolTwin on one page
+Older halls of residence at IIT Kharagpur were built with flat concrete roofs, west-facing
+windows and ceiling fans. In the pre-monsoon heat their top-floor rooms stay hotter than the
+body can comfortably cope with, day and night, exactly during end-semester exams. Airconditioning every room is expensive, needs new wiring and adds refrigerants. CoolTwin cools
+these rooms without air-conditioning and proves the result with data.
+Data mode
+A ₹20,000 sensor kit measures 8 sample
+rooms of a block for about three weeks. The
+readings calibrate a digital twin, a physics
+model of each room type, which is tested on
+days it has never seen.
+Architecture mode
+The twin tests every low-cost fix virtually
+and ranks them by heat removed per rupee.
+That gives three tiers: Essential, Plus and
+Pro, where Pro adds our Terracotta Cool
+Ceiling, which has no compressor and no
+refrigerant.
+43
+°C
+peak in a top-floor room in the real
+0.21
+°C
+twin error on 7 unseen days of that
+1/9
+of an AC's electricity, even with Pro
+₹40
+lakh
+₹5 lakh
+for all of RP Hall, against ≈ ₹90 lakh for ask: a measured 48-room pilot in RP
+April 2024 heatwave; nights 37 °C
+(112 vs 960 kWh a year)
+heatwave
+ACs in its 224 hottest rooms plus ₹17
+lakh a year
+−69
+%
+overheating with Pro in that heatwave;
+−90 % in a typical May
+Hall with untreated control rooms
+What is real and what is simulated: the weather is real (Open-Meteo / ECMWF ERA5, cross-checked with NASA POWER
+and IMD). The room sensor readings are simulated from a hidden "true" room with realistic sensor noise until the pilot
+measures real rooms. Costs are indicative estimates.
+
+<<page 4>>
+1 The problem
+Why the older halls overheat, why it matters, and why air-conditioning is not
+the right first answer.
+1.1 What older halls of residence are facing
+Halls such as Rajendra Prasad (RP) Hall, founded in 1954, with 489 rooms (307 single, 22 double and 160
+triple), were designed decades ago for a cooler climate and for fans and lights only. The problems are
+physical, and they add up:
+1. A roof that bakes all day and radiates all night. The flat, uninsulated concrete roof slab absorbs about
+three-quarters of the sunlight that falls on it. By afternoon its underside, the ceiling of every top-floor
+room, is far hotter than the air, and it keeps radiating heat down onto the bed long after sunset.
+2. Unshaded windows. West-facing windows take the low afternoon sun straight into the room at the
+hottest time of day; east-facing rooms get the morning sun.
+3. Little cross-ventilation at night. Rooms open onto long corridors, and doors stay shut at night for
+privacy and security, so the hot air of the day is trapped exactly when the outside air is coolest.
+4. Crowded rooms. Every occupant adds about 100 W of body heat, plus laptops and lights. RP Hall
+alone has 160 triple rooms.
+5. Fans that stop helping. Ceiling fans move air but do not cool it. Public-health guidance warns that
+fans alone give little relief once the air is hotter than about 35 °C.
+6. Warm nights. In a heatwave the outside air may not fall much below 30 °C at night, so a hot room
+never recovers before the next day.
+7. Wiring built for fans. Old electrical distribution is sized for fans and lights. Adding a 1 kW AC in every
+room means new wiring and more supply capacity.
+8. Unequal halls. The new G+8 hostels for about 4,500 students are planned with controllable airconditioning. Students in the older halls sit end-semester exams in April and May with none.
+9. Fixes chosen by guesswork. Nobody measures which rooms are hottest or which fix works in which
+building, so money goes to measures that may not suit that building.
+1.2 Why it matters
+Thinking and exams. In a Harvard study of students during a heatwave, those in dormitories without
+air-conditioning responded 13.4 % slower and with 9.9 % lower throughput on cognitive tests than
+peers in air-conditioned dormitories (Cedeño Laurent et al., PLoS Medicine, 2018).
+Learning over a year. Without air-conditioning, each 1 °F (0.56 °C) hotter school year reduced learning
+by about 1 % (Goodman, Hurwitz, Park and Smith, NBER Working Paper 24639).
+Sleep. Rising temperatures already erode sleep, and by 2099 they may cost 50–58 hours of sleep per
+person each year (Minor et al., One Earth, 2022).
+National policy. The India Cooling Action Plan aims to cut cooling demand by 20–25 % by 2037–38,
+and India has committed under the Kigali Amendment (ratified 2021) to phase down HFC refrigerants
+by 85 % by 2047. Passive cooling first is the national direction.
+
+<<page 5>>
+1.3 What the April 2024 heatwave did to a top-floor room
+On 30 April 2024 IMD recorded 47.2 °C at Kalaikunda, next to Kharagpur. We ran the calibrated twin of a
+top-floor hall room through the real hourly weather of 15 April to 5 May 2024:
+43.0 °C
+peak operative temperature, the
+temperature the body feels (air and
+ceiling together)
+37.3 °C
+average at night (22:00–06:00), when
+students try to sleep
+52 °C
+peak heat index, inside the room
+The comfort limit for naturally ventilated Indian buildings in that weather is about 32 °C (IMAC, section
+3.5). The room was above it for nearly the whole three weeks. The 2026 season was hot too: on 17–18
+May 2026 IMD reported maxima 3–5 °C above normal and nights 1.6–3 °C above normal in parts of
+Gangetic West Bengal.
+1.4 Why not simply install ACs?
+Per room, split AC
+Value What it means for an old hall
+Purchase and installation
+Electricity (1.0 kW, 8 h a night, 120 nights,
+₹8/kWh)
+≈ ₹40,000 ₹90 lakh for RP Hall's 224 hottest rooms alone
+≈ ₹7,680 a year ≈ ₹17 lakh a year for those 224 rooms
+Added electrical load
+1 kW 224 kW more on wiring built for fans
+Ten-year cost including service
+₹1,26,800 against ₹8,400 to ₹41,376 for the CoolTwin tiers
+Refrigerant and waste heat
+Equipment + install
+HFC refrigerant; heat dumped into corridors and
+courtyards
+Electricity
+Service / renewals
+₹1,26,800
+Split AC, 1.5 ton
+CoolTwin PRO
+CoolTwin PLUS
+₹33,776
+₹15,952
+CoolTwin ESSENTIAL ₹8,400
+₹0
+₹50,000
+₹1,00,000
+Cost per room over 10 years
+₹1,50,000
+Ten-year cost per room against a split AC. Even Pro costs about a quarter as much as an AC over
+ten years.
+CoolTwin does not reject air-conditioning for ever. It gets the cheapest heat out first, so any cooling
+added later can be smaller, and it gives the hall the data to decide.
+
+<<page 6>>
+2 The CoolTwin solution
+Measure, model, decide, verify: a data service and an architectural product
+that work together.
+2.1 Two modes, four steps
+Step
+What happens
+Output
+1 Measure (data
+mode)
+The kit goes into 8 sample rooms of a block for 3–4
+About a lakh readings per
+weeks: room air temperature and humidity, the ceiling slab block
+temperature, a CO₂ test for ventilation, and a rooftop node
+for outdoor air and sunlight. Readings every 10 minutes.
+2 Model (data mode)
+The readings calibrate a digital twin of each room type,
+which is then tested on days held back from the fit
+(ASHRAE Guideline 14).
+A twin that predicts the
+room to a fraction of a
+degree
+3 Decide (architecture
+mode)
+Every fix is applied to the twin as a physical change (roof
+reflectance, window sun, night air, a cool ceiling) and
+ranked by heat removed per rupee, with confidence
+ranges.
+A costed plan room by
+room: who gets which tier
+4 Verify
+After the retrofit the same sensors measure treated and
+untreated rooms side by side.
+Measured proof for the
+client and the funder
+2.2 The three tiers
+Tier
+What is fitted
+Essential
+White cool-roof coating; external
+bamboo chik on west and south
+windows. No power, no water.
+₹3,000
+−30 %
+−67 %
+₹8,400
+Plus
+Essential, plus a sensor-run fan
+with a door louvre that flushes
+the room with 8 air changes an
+hour whenever outdoor air is at
+least 1 °C cooler. 45 W.
+₹5,800
+−43 %
+−80 %
+₹15,952
+Pro
+Plus, plus the Terracotta Cool
+Ceiling over the bed, fed by a
+shared rooftop evaporative
+cooler. About 20 W share; 3–8 L
+of water a day.
+₹16,400
+−69 %
+−90 %
+₹33,776
+Pro +
+heatwave
+Pro, plus a solar mist roof that
+keeps the coated slab wet while
+the sun is on it. For the hottest
+top-floor rooms.
+₹20,200
+−85 %
+−98 %
+₹41,376
+Split AC
+1.0 kW, 8 hours a night, 120
+nights a year
+₹40,000
+Cost per room 2024 heatwave Typical May 10-year cost
+₹1,26,800
+5
+
+<<page 7>>
+Percentages are the overheating removed (degree-hours above the comfort limit) for a top-floor room in the calibrated
+twin. In the 2024 heatwave Pro lowered the peak by 5.4 °C and the nights by 4.5 °C; Pro + heatwave by 7.3 °C and 5.5 °C.
+Ten-year costs include renewals, upkeep and electricity at ₹8/kWh.
+2.3 The Terracotta Cool Ceiling (Pro)
+The hottest thing a top-floor student "sees" at night is the ceiling. The Cool Ceiling replaces that view
+with a cool one.
+What it is: a 6 m² panel of terracotta tiles hung over the bed on a 25 mm insulating backing, with PERT water pipes at 150 mm spacing behind the tiles.
+Where the cold comes from: one evaporative cooler on the roof per wing chills water to about 3 °C
+above the outdoor wet-bulb temperature. In the April 2024 heatwave the wet-bulb was mostly 21–27
+°C, so the water was about 24–30 °C, against a slab above 40 °C.
+How it cools: the cool panel absorbs radiant heat from the body and from the room's surfaces and
+takes heat from the air. It also shields the bed from the hot slab above.
+Cannot drip: the supply water can never be colder than the outdoor wet-bulb, and the wet-bulb is
+never below the dew point, so the panel stays above the room's dew point. The twin keeps a margin of
+more than 4 °C.
+Runs itself: the controller opens the zone valve only when the water is at least 0.5 °C colder than the
+panel and the room is above 27 °C.
+Made in Bengal: terracotta is the craft of Bankura and Panchmura. Each panel is work for local
+artisans.
+2
+reflected
+S4
+6
+1
+5
+4
+S2
+body heat flows up
+into the cool ceiling
+4
+S1
+3
+cool night air
+flushes the heat out
+S3
+Architecture mode in one section. Fixes: 1 cool roof coating · 2 ventilated bamboo roof shade · 3 external
+bamboo chik · 4 smart auto-flush (sensor-run fan and door louvre) · 5 Pro terracotta cool ceiling over the
+bed · 6 shared rooftop cooler. Sensors: S1 room air node · S2 ceiling surface probe · S3 CO₂ ventilation test ·
+S4 rooftop weather node.
+Why we believe it works: radiant cooling is proven at scale. At Infosys in Hyderabad a radiant-cooled
+building ran about 30 % more efficiently than the company's best conventional system, and that used
+
+<<page 8>>
+chillers. Clay radiant ceiling panels are sold commercially in Europe. CoolTwin's step is to remove the
+chiller, using rooftop evaporation and a local material, at a hostel budget.
+2.4 Results in pictures
+Outdoor air
+Room today
+With PLUS
+With PRO (cool ceiling)
+IMAC comfort limit 32.0 °C
+C°( erutarepmet evitarepO
+45
+40
+35
+30
+25
+30 Apr
+28 Apr
+29 Apr
+30 Apr
+01 May
+02 May
+03 May
+Before and after, real weather, 28 April – 3 May 2024. The orange line is the room today; the others
+show it with Plus and with Pro. Pro keeps nights 4.5 °C cooler and the peak 5.4 °C lower.
+₹1,800 · 22 %
+Cool roof coating
+₹3,000 · 30 %
+ESSENTIAL pack
+PLUS pack
+₹5,800 · 43 %
+Bamboo chik blind
+₹1,200 · 9 %
+Smart auto-flush
+₹2,800 · 17 %
+Bamboo roof shade
+₹4,200 · 25 %
+₹16,400 · 69 %
+PRO (cool ceiling)
+Roof insulation XPS
+0
+₹7,200 · 9 %
+100
+200
+300
+400
+500
+Overheating removed per ₹1,000 spent (degree-hours)
+What to fix first. Overheating removed per ₹1,000 spent (degree-hours), with each option's cost and its
+overheating cut in the 2024 heatwave. The cool roof gives the most cooling per rupee; the Pro cool
+ceiling the most cooling overall. Whiskers: 90 % range over 60 re-calibrations.
+
+<<page 9>>
+3 How the data works, from scratch
+What we measure, where the weather comes from, how a room becomes a
+model, and how we know the model is right.
+3.1 What the kit measures and why
+Sensor
+Measures
+Why the twin needs it
+Room node: SHT40 on an
+ESP32
+Air temperature (±0.2 °C) and humidity at
+1.1 m, every 10 minutes
+The main signal the twin must reproduce
+Ceiling probe: DS18B20
+taped to the slab
+Temperature of the underside of the roof
+slab
+Separates "hot slab" from "hot air", so
+roof fixes are predicted correctly
+CO₂ probe: Sensirion
+SCD40
+CO₂ decay after the occupant leaves
+(ASTM E741)
+Gives the real air-change rate for day and
+night window settings
+Rooftop node, in a
+radiation shield
+Outdoor air temperature, humidity and
+sunlight (calibrated solar cell)
+The local weather that drives the twin
+The full kit makes predictions of each fix's effect 2.2 times more accurate than a single air sensor in a
+typical May (mean error 1.5 against 3.3 percentage points), and 1.7 times more accurate even in the
+record 2024 heatwave (1.4 against 2.3 points), because the ceiling probe and CO₂ test pin down the roof
+and the ventilation separately. Both figures are averages over 10 random sets of sensor noise.
+3.2 Real weather from three independent sources
+For this study we did not invent a heatwave. We took the actual hourly weather for the IIT Kharagpur grid
+cell (22.32 °N, 87.31 °E) for 15 April – 5 May 2024 from Open-Meteo, the open weather service that many
+weather apps are built on, which serves the ECMWF ERA5 reanalysis. We checked it against NASA
+POWER daily satellite-based data and against IMD station reports. All 504 hourly values were verified
+with checksums after download and are stored in data/raw/ .
+15 April – 5 May 2024
+Open-Meteo (ERA5, hourly) NASA POWER (daily)
+Highest air temperature
+45.1 °C
+Mean daily maximum
+42.7 °C
+Day-to-day agreement of
+maxima (correlation)
+Mean daily sunlight
+IMD
+46.8 °C (30 Apr) 47.2 °C at Kalaikunda (30 Apr)
+43.6 °C
+0.84
+6.62 kWh/m²
+6.44 kWh/m²
+ERA5 is the cooler of the three on the peak day, so our heatwave results are conservative: the real rooms
+were probably hotter. In the pilot, the kit's own rooftop node replaces reanalysis with weather measured
+on the hall roof, and the Pro controller can use the IMD or Open-Meteo forecast to warn of heatwave days
+(planned).
+
+<<page 10>>
+3.3 The digital twin in plain words
+Think of a room as two tanks of heat. The small
+tank is the air: it heats and cools quickly. The big
+tank is the concrete of the slab and walls: it takes
+hours to warm up and hours to cool down.
+Heat flows between the tanks and the outside
+through pipes of different widths (thermal
+resistances): through the walls and windows,
+through the roof slab, and with the air that comes
+in and goes out. The sun pushes heat into the roof
+slab and through the window; people and laptops
+add heat to the air.
+Seven numbers describe this room: the sizes of the
+two tanks, three pipe widths, how much sun the
+roof absorbs and how much sun the window lets
+in. The sensors tell us those seven numbers.
+The equations
+Air node Ti and mass node Tm:
+Ci dTi/dt = (To−Ti)/Rie + (Tm−Ti)/Rim + Hv(To−Ti) +
+g·I·s + Qint
+Cm dTm/dt = (Ti−Tm)/Rim + (Tsa−Tm)/Rroof
+Tsa = To + α·I/ho − 3.9 K (sol-air, with sky cooling)
+Top ≈ (Ti + Tm)/2 (operative temperature)
+Solved exactly with a matrix exponential at 10minute steps: stable, and a three-week simulation
+takes milliseconds. Pro adds a third node, the panel,
+coupled to the air (2.5 W/m²K), to the room by
+radiation (5.5 W/m²K), to the slab (1.2 W/m²K) and to
+the loop water (6.7 W/m²K).
+3.4 Calibration and testing
+Calibration means finding the seven numbers that make the twin reproduce the sensor readings. The
+software searches for them with bounded non-linear least squares on the room air and ceiling readings.
+Testing means keeping the last week back, never showing it to the fit, and then asking the twin to predict
+it.
+Outdoor air, real Open-Meteo ERA5
+Room sensor (simulated)
+Calibration, 1628 Apr: error 0.20 °C
+50
+Calibrated digital twin
+Held-out, 29 Apr  5 May:
+error 0.21 °C
+C°( erutarepmeT
+45
+40
+35
+30
+25
+15 Apr
+18 Apr
+21 Apr
+24 Apr
+27 Apr
+30 Apr
+03 May
+Trained on 13 days of the real April 2024 heatwave, the twin predicted the next 7 unseen days, including the 30 April
+peak, to within 0.21 °C. CV(RMSE) 0.5 % and NMBE about 0 %, far inside the ASHRAE Guideline 14 hourly limits of 30 %
+and ±10 %. The twin recovered the hidden room's roof absorptance as 0.747 against a true 0.75.
+3.5 How we decide that a room is too hot
+Operative temperature, not just air temperature: the body feels the air and the surfaces around it. With
+a 42 °C ceiling, 36 °C air feels much hotter.
+
+<<page 11>>
+The comfort limit comes from the India Model for Adaptive Comfort (IMAC; Manu et al., Building and
+Environment, 2016), built from field surveys in Indian naturally ventilated buildings: neutral temperature
+= 0.54 × outdoor running mean + 12.83 °C, with ±2.4 °C for 90 % acceptability. In a Kharagpur May
+the upper limit is about 32 °C.
+Overheating is measured in degree-hours above that limit: one hour at 2 °C over counts as 2. This
+captures both how long and how badly a room overheats, so it is the number every tier is judged on.
+3.6 Ranking fixes, with confidence
+Each fix is a change to a real property in the twin, for example a cool roof sets the roof's solar
+absorptance to 0.30 and a chik cuts window sun to 40 %. The software ranks fixes by degree-hours
+removed per ₹1,000. To show how sure we are, it re-calibrates the twin 60 times on resampled days with
+random restarts. All 60 picked the cool roof as the best value, and the twin ranked the fixes in the same
+order as the hidden true room.
+3.7 What is real and what is simulated
+Hourly weather of April–May 2024 (Open-Meteo / ERA5, NASA POWER, IMD); RP Hall room
+counts (Hall Management Centre); the physics; the comfort standard; the software, the sensor
+firmware and the bill of materials.
+Real
+The room sensor readings: a hidden "true" room with realistic noise (air ±0.2 °C, ceiling
+±0.3 °C, ventilation ±15 %) stands in for a real room until the pilot. This is a standard way to prove
+that a method can recover the truth before field data exist.
+Simulated
+Costs, from Indian online prices in December 2026 and typical contractor rates; the RP
+Hall plan assumes room sizes and that half the windows face west or south. The pilot replaces all
+three with measured values.
+Estimated
+
+<<page 12>>
+4 Putting it into a hall
+Where the sensors go, what RP Hall would cost, and how the ₹5 lakh pilot
+proves it.
+4.1 Where the sensors go (not in every room)
+We measure a sample, not every room. Rooms of the same type behave the same way, so one calibrated
+twin per type covers every similar room. In each block (for example 60 rooms on ground + 2):
+Location
+Nodes Why
+Top floor, west: both end rooms + one middle
+3 Worst case: roof + afternoon sun; end rooms have an
+extra wall
+Top floor, east: one end + one middle
+2 Roof plus morning sun
+Middle floor (first; second in block E): one west +
+one east
+2 No roof above: separates roof heat from window heat
+Ground floor: one west room
+1 The coolest reference
+Rooftop: weather node in a radiation shield
+1 Local outdoor air, humidity and sunlight
+CO₂ probe, moved for 45-minute tests
+1 Day and night air-change rates
+In the room: node on an inside wall at 1.1 m, away from window, laptop and fan; ceiling probe taped to the
+slab mid-room under foil. Two kits rotate block by block, 3–4 weeks each: a whole hall in one premonsoon season.
+4.2 RP Hall: plan and budget
+Blocks A–D are ground + 2 with single and double rooms; block E (opened in 2009) is ground + 3 with
+triple rooms. Only rooms that overheat are treated: roof measures and cool ceilings on each top floor,
+chiks on west and south windows, smart fans in top-floor rooms and west-facing rooms one floor below.
+One panel per bed, one rooftop cooler per wing.
+Item
+Quantity
+Rate
+Cost
+Sensor kits, rotated block by block
+2
+₹20,000
+₹40,000
+Cool roof coating on the whole roof
+3,132 m²
+₹150/m²
+₹4,69,800
+Bamboo chiks on west and south windows
+324
+₹1,200
+₹3,88,800
+Smart auto-flush (top floor, west upper rooms)
+224
+₹2,800
+₹6,27,200
+Terracotta cool ceiling, one per top-floor bed
+237
+₹6,600
+₹15,64,200
+Rooftop evaporative coolers, share per bed
+237
+₹4,000
+₹9,48,000
+Total, all three tiers where needed
+₹40,38,000
+Essential and Plus only (no cool ceilings)
+₹15,25,800
+ACs in the same 224 rooms instead
+₹89,60,000 + ₹17,20,320 a year
+11
+
+<<page 13>>
+Block heights and room types from the Metakgp wiki. To confirm on site: room sizes 12, 18 and 24 m², half the windows
+facing west or south. Change them in examples/rp_hall_plan.py and re-run.
+4.3 The ₹5 lakh pilot
+Use of funds
+Amount
+When
+What
+5 CoolTwin kits (sensors, loggers,
+weather nodes)
+₹1,00,000
+Dec–
+Feb
+Permissions, kit build and testing
+Software, dashboard and data
+₹50,000
+Retrofit 48 rooms: 8 Pro (one shared
+rooftop cooler), 15 Plus, 25 Essential
+₹3,00,000
+Mar–
+Apr
+Baseline monitoring through the premonsoon heat
+Post-retrofit monitoring and report
+₹50,000
+May–
+Jun
+Calibrate and rank; retrofit treated rooms
+and keep control rooms untreated
+₹5,00,000
+Jul
+Measured result, open report, handover
+Total
+Pilot targets: twin error at most 0.5 °C on a held-out week; at least 40 % less overheating with Essential
+and 65 % with Pro, measured against untreated control rooms.
+4.4 Business model
+Revenue stream
+What the client gets
+Price (indicative)
+Heat Audit
+Kit, calibrated twin and ranked plan for one block
+₹25,000 per block
+Turnkey retrofit
+Fixes installed by vetted local partners
+cost + 15 % fee
+Pro cool ceiling
+Our product, made with Bengal terracotta
+₹10,600 per bed
+Verify and Monitor
+Measured proof and heatwave alerts
+₹300 per room per year
+One 100-room block in year 1: audit ₹25,000 + fee on a ≈ ₹4 lakh retrofit ₹60,000 + monitoring ₹30,000 =
+≈ ₹1.15 lakh revenue, while the client pays far less than for ACs. Customers: estate offices of campuses
+with older hostels, PWD and district administrations (schools, staff quarters, health centres), and CSR
+programmes. Partners: cool-coating makers, bamboo and terracotta artisans, electricians and
+applicators. What protects us: our own Pro ceiling design and control software, verified results, and a
+growing building-performance dataset that makes every new twin faster.
+
+<<page 14>>
+5 The software: what it is and where it lives
+CoolTwin's software is three pieces. None needs a server or an internet
+connection.
+5.1 Where each piece lives
+Piece
+What it does
+Where it is
+CoolTwin Studio
+browser app
+Shows an RP Hall block, older (ground + 2,
+60 rooms) or newer (ground + 3, 80 rooms),
+through the real 2024 heatwave, room by
+room; costs every tier against ACs; fits a
+twin to any sensor log in about two
+seconds.
+One file: 3 Studio
+CoolTwin engine
+Python package
+The physics, calibration, comfort, ranking,
+uncertainty and economics; reproduces
+every number in this guide and on the
+poster.
+4 Code/ in the final folder, and
+Firmware
+for the hardware
+The sensor node (logging every 10 minutes
+to SD, deep sleep between readings) and
+the Pro controller (smart fan, cool-ceiling
+valve, mist roof).
+app/CoolTwin_Studio.html in the
+final folder. Double-click to open in
+Chrome or Edge; works offline. Also in
+the code at apps/ .
+publicly at github.com/S-bliphub/cooltwin (MIT licence) once the
+folder is pushed.
+4 Code/hardware/ , flashed to an
+ESP32 with the Arduino IDE.
+A public link for the Studio. After pushing the code to GitHub, open the repository's Settings → Pages,
+choose "Deploy from a branch", branch main , folder / (root) . The Studio is then online at s-bliphub.github.io/cooltwin/apps/CoolTwin_Studio.html for anyone with the link.
+
+<<page 15>>
+5.2 Using CoolTwin Studio
+CoolTwin Studio on a laptop: block, weather, tier and coverage controls at the top; the hall block on the left; the selected
+room on the right.
+1
+Open it. Double-click CoolTwin_Studio.html . It opens on the real heatwave at 15:00 on 30 April
+2024, the day IMD recorded 47.2 °C nearby, with the Pro tier selected.
+2
+Pick the block. "Older block, G+2" is the A–D type, 60 rooms on three floors; "Newer block, G+3" is
+the block E type, 80 rooms on four floors.
+3
+Pick the weather. "Real 2024 heatwave (27 Apr – 3 May)" uses the real hourly data. "Typical May"
+is a simulated normal May week.
+4
+Pick a tier. Today, Essential, Plus, Pro or Pro + heatwave. Every room is re-simulated at once and its
+tile is coloured by how hot it feels: blue is comfortable, grey is at the 32 °C limit, red is too hot.
+5
+Choose which rooms get fixes. "Only the hottest" follows the RP Hall plan of section 4.2; "Every
+room" treats every room in the block and shows the extra cost and cooling.
+6
+Move through time. Press play, or drag the slider. The strip below shows the outdoor temperature;
+shaded bands are sleeping hours.
+
+<<page 16>>
+7
+Inspect a room. Click a tile, or use the Floor, Side and Room pickers. The chart shows its week
+today (orange) and with the tier (blue) against the comfort limit, with the hottest hour, the average
+night, the overheating removed and the fixes it receives.
+8
+Read the cost band. The block's cost for the chosen tier, what ACs would cost in the same rooms,
+the overheating removed and the electrical load and water added.
+9
+Use the calibration lab. It fits the sample log on opening. Drop your own CSV to build a twin of your
+room (format in 5.4).
+Today, 30 April 2024, 15:00: every room is red and the top
+floor is hottest.
+With Pro (hottest rooms only): the top floor goes from the
+hottest to the coolest.
+The cost band for Pro in an older block, hottest rooms only: ₹3.7 lakh for 60 rooms against ₹12 lakh of ACs plus ₹2.3 lakh a
+year of electricity.
+
+<<page 17>>
+The calibration lab. On the sample log the twin reaches 0.20 °C error in about two seconds and recovers the sample
+room's true roof properties within a few per cent. The table on the right is what that room would gain from each tier.
+Why the Studio's percentages differ slightly from the poster: the Studio shows the hottest week (27 April – 3 May) for every
+room of a block, while the poster reports one top-floor room over the full 21 days of the study.
+5.3 Running the engine
+Install Python 3.10 or newer, open a terminal in 4 Code , then:
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# Windows: .venv\Scripts\activate
+# numpy, pandas, scipy, matplotlib
+python -m pytest
+python examples/run_study.py
+python examples/poster_figures.py
+# 33 tests, about a second
+# the full study on the real 2024 weather
+# the poster charts, into outputs/poster_figs
+python examples/rp_hall_plan.py
+# the RP Hall budget of section 4.2
+run_study.py loads the real weather from data/raw/ , simulates the sensor readings, calibrates the twin
+on 13 days, tests it on 7, ranks the fixes and tiers, runs the 60-fold bootstrap and writes
+outputs/study.json and outputs/study_series.csv .
+5.4 Calibrating a real room from a sensor log
+Merge the SD-card logs of a room node and the rooftop node, then run the command-line tool with the
+air-change rates from the CO₂ test:
+python tools/merge_logs.py --room RP-A-301.csv --roof ROOF-A.csv --out sensor_log.csv
+python -m cooltwin run sensor_log.csv --ach-day 4.5 --ach-night 3.7 --holdout-days 4 --out
+results
+It prints the calibration and held-out fit, the IMAC comfort limit and the ranked table of fixes, and writes
+results/calibration.json and results/retrofit_ranking.csv . The same CSV can be dropped into the
+Studio's calibration lab:
+
+<<page 18>>
+timestamp,t_out,solar,t_in,t_surface,rh_out
+2027-03-10 00:00,29.4,0,33.1,34.0,71
+2027-03-10 00:10,29.2,0,33.0,33.9,72
+t_out outdoor air °C · solar sunlight W/m² · t_in room air °C · t_surface ceiling slab °C (optional) · rh_out
+outdoor humidity % (optional). Regular steps of 10 or 30 minutes; at least three days.
+5.5 The code folder
+cooltwin/
+model, weather, comfort, calibrate, retrofits, uncertainty, ventilation,
+economics, CLI
+examples/
+run_study.py, poster_figures.py, rp_hall_plan.py
+data/raw/
+Open-Meteo ERA5 hourly and NASA POWER daily weather, Kharagpur, 15 Apr – 5 May
+2024
+apps/
+build.py)
+hardware/
+placement
+tools/
+tests/
+outputs/
+CoolTwin_Studio.html and its source (studio_src: template, engine.js, data,
+cooltwin_node and cooltwin_pro_controller firmware, parts list, wiring, sensor
+merge_logs.py
+33 automated tests
+study results and poster figures
+
+<<page 19>>
+7 Sources
+1. India Meteorological Department, press release, 1 May 2024: maximum temperature 47.2 °C at Kalaikunda on 30 April
+2024.
+2. India Meteorological Department, special press release, 18 May 2026: maxima 3.1–5.0 °C above normal (17 May) and
+minima 1.6–3.0 °C above normal (18 May) at isolated places over Gangetic West Bengal. mausam.imd.gov.in
+3. Open-Meteo Historical Weather API, ECMWF ERA5 reanalysis, hourly, 22.32 °N 87.31 °E, 15 April – 5 May 2024. openmeteo.com
+4. NASA POWER (Prediction Of Worldwide Energy Resources), daily data, same location and period. power.larc.nasa.gov
+5. Cedeño Laurent, J. G. et al. (2018). Reduced cognitive function during a heat wave among residents of non-airconditioned buildings. PLoS Medicine 15(7): e1002605. doi.org/10.1371/journal.pmed.1002605
+6. Goodman, J., Hurwitz, M., Park, J. and Smith, J. (2018). Heat and Learning. NBER Working Paper 24639.
+nber.org/papers/w24639
+7. Minor, K. et al. (2022). Rising temperatures erode human sleep globally. One Earth 5(5): 534–549.
+8. Manu, S., Shukla, Y., Rawal, R., Thomas, L. E. and de Dear, R. (2016). Field studies of thermal comfort across multiple
+climate zones for the subcontinent: India Model for Adaptive Comfort (IMAC). Building and Environment 98: 55–70.
+9. Ministry of Environment, Forest and Climate Change (2019). India Cooling Action Plan.
+10. Kigali Amendment to the Montreal Protocol: India's ratification approved by the Union Cabinet, 18 August 2021 (Press
+Information Bureau).
+11. Vellingiri, S. et al. (2020). Combating climate change-induced heat stress: assessing cool roofs and their impact on the
+indoor ambient temperature of households in the urban slums of Ahmedabad. Indian Journal of Occupational and
+Environmental Medicine 24(1): 25–29. Measured 1–2.5 °C lower indoor air under reflective or insulated roofs.
+12. Careers360 (19 August 2026). IIT Kharagpur new G+8 hostels for about 4,500 students with controllable airconditioning.
+13. Hall Management Centre, IIT Kharagpur: RP Hall room counts (307 single, 22 double, 160 triple).
+14. Metakgp Wiki, Rajendra Prasad Hall of Residence: blocks A–D ground + 2 with single and double rooms; block E (2009)
+ground + 3 with triple rooms; RP Hall founded in 1954. wiki.metakgp.org
+15. Infosys: radiant cooling at its Hyderabad campus, reported about 30 % more efficient than its best conventional
+system.
+16. ASHRAE Guideline 14, Measurement of Energy, Demand, and Water Savings; ASHRAE Handbook of Fundamentals (solair temperature and sky correction).
+17. ASTM E741, Standard Test Method for Determining Air Change in a Single Zone by Means of a Tracer Gas Dilution.
+18. Stull, R. (2011). Wet-bulb temperature from relative humidity and air temperature. Journal of Applied Meteorology and
+Climatology 50: 2267–2269.
+19. NRDC (2023). Telangana Cool Roof Policy 2023–28.
+20. Sensirion SHT40 and SCD40 datasheets; Maxim DS18B20 and DS3231 datasheets.
+21. AC prices and rated power, and kit component prices: Indian online listings, December 2026.
+CoolTwin · Shrey Singh, B.Arch (5th year), Department of Architecture and Regional Planning, IIT Kharagpur · Faculty
+mentor: Prof. Abraham George · SFIC Eastern Region District Conclave, 17 December 2026 · Application SFIC-WB-4120 ·
+Code: github.com/S-blip-hub/cooltwin (MIT licence)
