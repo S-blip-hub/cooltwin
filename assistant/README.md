@@ -47,7 +47,18 @@ The confidence gate refused 9 of 10 off-topic questions and let through 24 of 25
 
 Settings (passage length, BM25 constants, fusion constant, refusal threshold, number of passages) were chosen on the 35 development questions. The 35 held-out questions were kept for reporting. The set is small, so one question moves a held-out score by 4 points.
 
-**What this does not measure.** These figures cover search and refusal, not the wording of the final answer. To score a language model on the held-out questions run `python -m assistant.evaluate --llm`; it writes one file per model to `eval/llm/`. The questions were written from the documents, not collected from real users, so expect lower scores on real questions.
+### Full answers with open-source models
+
+The same 35 held-out questions plus 10 that need the simulator, run on a free Colab T4 GPU with [`open_llm_evaluation.ipynb`](open_llm_evaluation.ipynb):
+
+| Model | Answer holds the right fact | Off-topic refused | Simulator called when needed | Simulator questions right | Passed citation and number checks |
+|---|---:|---:|---:|---:|---:|
+| Qwen 2.5 7B | 64% (16 of 25) | 10 of 10 | 3 of 10 | 3 of 10 | 93.3% |
+| Llama 3.1 8B | 44% (11 of 25) | 10 of 10 | 9 of 10 | 3 of 10 | 82.2% |
+
+Search finds the right passage more often than these small models use it, and tool use is the weakest part: Qwen often answers without running the simulator, and Llama runs it more often but gets no more of them right. The citation and number checks flag many weak answers, not all of them. A larger model can be tried by changing `LLM_MODEL`.
+
+The questions were written from the documents, not collected from real users, so expect lower scores on real questions.
 
 ## Limits
 

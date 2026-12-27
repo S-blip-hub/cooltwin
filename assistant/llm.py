@@ -4,6 +4,7 @@ Set three environment variables; the key is never written to disk:
     LLM_BASE_URL   e.g. https://generativelanguage.googleapis.com/v1beta/openai  or  http://localhost:11434/v1
     LLM_MODEL      the model name your provider lists
     LLM_API_KEY    not needed for a local server
+The time limit is long because a local server loads the model into memory on the first question.
 """
 from __future__ import annotations
 import json, os, urllib.error, urllib.request
@@ -14,7 +15,7 @@ class LLMError(RuntimeError):
 
 
 class ChatModel:
-    def __init__(self, base_url: str, model: str, key: str = "", timeout: float = 60):
+    def __init__(self, base_url: str, model: str, key: str = "", timeout: float = 240):
         self.url, self.model, self.key, self.timeout = base_url.rstrip("/") + "/chat/completions", model, key, timeout
 
     @classmethod
