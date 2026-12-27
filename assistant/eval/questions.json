@@ -418,5 +418,65 @@
   "split": "test",
   "question": "How tall is Mount Everest?",
   "evidence": null
+ },
+ {
+  "id": 200,
+  "split": "tools",
+  "question": "With only 3000 rupees a room, which fix or package cools the room the most, and by how much?",
+  "evidence": "30\\.4"
+ },
+ {
+  "id": 201,
+  "split": "tools",
+  "question": "If the roof absorbs 90 percent of the sun, how much overheating would a cool roof coating remove?",
+  "evidence": "27(\\.0)?\\b"
+ },
+ {
+  "id": 202,
+  "split": "tools",
+  "question": "If people and laptops give off 300 watts, how hot does the room get at its peak?",
+  "evidence": "44\\.4"
+ },
+ {
+  "id": 203,
+  "split": "tools",
+  "question": "What would the average night temperature be if the room had 8 air changes an hour at night?",
+  "evidence": "36\\.3"
+ },
+ {
+  "id": 204,
+  "split": "tools",
+  "question": "What does the Plus package cost over ten years compared with an AC?",
+  "evidence": "15,?952"
+ },
+ {
+  "id": 205,
+  "split": "tools",
+  "question": "What is the ten-year cost of the smart fan with the door louvre on its own?",
+  "evidence": "7,?552"
+ },
+ {
+  "id": 206,
+  "split": "tools",
+  "question": "Over ten years, how much does a cool roof coating cost per room?",
+  "evidence": "3,?600"
+ },
+ {
+  "id": 207,
+  "split": "tools",
+  "question": "Which fix gives the most cooling for each rupee?",
+  "evidence": "(?i)cool[- ]roof"
+ },
+ {
+  "id": 208,
+  "split": "tools",
+  "question": "Which package removes the most overheating if money is no problem, and what percentage?",
+  "evidence": "85(\\.0)?\\b"
+ },
+ {
+  "id": 209,
+  "split": "tools",
+  "question": "How much does the bamboo blind alone lower the peak temperature?",
+  "evidence": "0\\.7\\b"
  }
 ]
