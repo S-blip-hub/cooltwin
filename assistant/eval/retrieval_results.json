@@ -1,0 +1,67 @@
+{
+ "passages": 119,
+ "dev": {
+  "answerable": 25,
+  "unanswerable": 10,
+  "retrieval": {
+   "bm25": {
+    "hit@1": 0.56,
+    "hit@3": 0.8,
+    "hit@5": 0.88,
+    "hit@8": 0.92,
+    "mrr": 0.695
+   },
+   "dense": {
+    "hit@1": 0.64,
+    "hit@3": 0.68,
+    "hit@5": 0.8,
+    "hit@8": 0.8,
+    "mrr": 0.704
+   },
+   "hybrid": {
+    "hit@1": 0.76,
+    "hit@3": 0.84,
+    "hit@5": 0.92,
+    "hit@8": 0.96,
+    "mrr": 0.822
+   }
+  },
+  "refusal": {
+   "threshold": 0.28,
+   "refused_when_unanswerable": 1.0,
+   "answered_when_answerable": 0.92
+  }
+ },
+ "test": {
+  "answerable": 25,
+  "unanswerable": 10,
+  "retrieval": {
+   "bm25": {
+    "hit@1": 0.4,
+    "hit@3": 0.68,
+    "hit@5": 0.72,
+    "hit@8": 0.84,
+    "mrr": 0.552
+   },
+   "dense": {
+    "hit@1": 0.44,
+    "hit@3": 0.64,
+    "hit@5": 0.76,
+    "hit@8": 0.76,
+    "mrr": 0.567
+   },
+   "hybrid": {
+    "hit@1": 0.48,
+    "hit@3": 0.72,
+    "hit@5": 0.76,
+    "hit@8": 0.8,
+    "mrr": 0.622
+   }
+  },
+  "refusal": {
+   "threshold": 0.28,
+   "refused_when_unanswerable": 0.9,
+   "answered_when_answerable": 0.96
+  }
+ }
+}

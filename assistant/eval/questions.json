@@ -1,0 +1,422 @@
+[
+ {
+  "id": 0,
+  "split": "dev",
+  "question": "How hot did a top storey room get at its worst in 2024?",
+  "evidence": "43(\\.0)? °C|43\\.0"
+ },
+ {
+  "id": 1,
+  "split": "test",
+  "question": "What temperature do students have to sleep in during the heatwave?",
+  "evidence": "37\\.3|nights 37"
+ },
+ {
+  "id": 2,
+  "split": "dev",
+  "question": "At what indoor temperature does a room count as uncomfortable here?",
+  "evidence": "about 32 °C|32\\.0 °C"
+ },
+ {
+  "id": 3,
+  "split": "test",
+  "question": "How many rooms does RP Hall have?",
+  "evidence": "489 rooms|307 single"
+ },
+ {
+  "id": 4,
+  "split": "dev",
+  "question": "Why not just put an air conditioner in each room?",
+  "evidence": "wiring|90 lakh"
+ },
+ {
+  "id": 5,
+  "split": "test",
+  "question": "Will water drip from the clay panel onto my bed?",
+  "evidence": "[Cc]annot drip|above the room's dew point"
+ },
+ {
+  "id": 6,
+  "split": "dev",
+  "question": "Where does the panel's cold water come from?",
+  "evidence": "evaporative cooler"
+ },
+ {
+  "id": 7,
+  "split": "test",
+  "question": "What does the cheapest package include?",
+  "evidence": "White cool-roof|cool roof \\+ bamboo chik|Essential: cool roof"
+ },
+ {
+  "id": 8,
+  "split": "dev",
+  "question": "How much money is needed for the trial in the hostel?",
+  "evidence": "5,00,000|₹5 lakh"
+ },
+ {
+  "id": 9,
+  "split": "test",
+  "question": "How many rooms will be treated in the trial?",
+  "evidence": "48 rooms|48-room"
+ },
+ {
+  "id": 10,
+  "split": "dev",
+  "question": "Which single measure gives the best cooling for the money?",
+  "evidence": "most cooling per rupee|picked the cool roof|best value"
+ },
+ {
+  "id": 11,
+  "split": "test",
+  "question": "How is one model able to represent a whole building without a sensor everywhere?",
+  "evidence": "sample, not every room|same type behave"
+ },
+ {
+  "id": 12,
+  "split": "dev",
+  "question": "At what height should the room sensor be fixed?",
+  "evidence": "1\\.1 m"
+ },
+ {
+  "id": 13,
+  "split": "test",
+  "question": "Which chip reads the air temperature and humidity?",
+  "evidence": "SHT40"
+ },
+ {
+  "id": 14,
+  "split": "dev",
+  "question": "How is the slab temperature measured?",
+  "evidence": "DS18B20"
+ },
+ {
+  "id": 15,
+  "split": "test",
+  "question": "How do you find out how fast air is replaced in a room?",
+  "evidence": "CO₂ decay|decay test|E741"
+ },
+ {
+  "id": 16,
+  "split": "dev",
+  "question": "How accurate is the model on days it was not trained on?",
+  "evidence": "0\\.21 °C"
+ },
+ {
+  "id": 17,
+  "split": "test",
+  "question": "Which standard says how good the model fit must be?",
+  "evidence": "Guideline 14"
+ },
+ {
+  "id": 18,
+  "split": "dev",
+  "question": "How many numbers are fitted to describe a room?",
+  "evidence": "[Ss]even numbers|7 physical parameters"
+ },
+ {
+  "id": 19,
+  "split": "test",
+  "question": "Where was the weather data taken from?",
+  "evidence": "Open-Meteo"
+ },
+ {
+  "id": 20,
+  "split": "dev",
+  "question": "Were the indoor readings real or made up?",
+  "evidence": "simulated from a hidden|hidden \\\"true\\\"|hidden room"
+ },
+ {
+  "id": 21,
+  "split": "test",
+  "question": "Did anyone check the weather against a second source?",
+  "evidence": "NASA POWER"
+ },
+ {
+  "id": 22,
+  "split": "dev",
+  "question": "How much does the sensor kit cost?",
+  "evidence": "₹20,000"
+ },
+ {
+  "id": 23,
+  "split": "test",
+  "question": "How often do the sensors save a reading?",
+  "evidence": "every 10 minutes|10-minute logging|Readings every 10"
+ },
+ {
+  "id": 24,
+  "split": "dev",
+  "question": "What is the business income in the first year from one block?",
+  "evidence": "1\\.15 lakh"
+ },
+ {
+  "id": 25,
+  "split": "test",
+  "question": "What will you charge to audit a block?",
+  "evidence": "₹25,000 per block|Heat Audit"
+ },
+ {
+  "id": 26,
+  "split": "dev",
+  "question": "Does heat really affect exam performance?",
+  "evidence": "13\\.4 %|cognitive tests"
+ },
+ {
+  "id": 27,
+  "split": "test",
+  "question": "How much electricity does the top package use compared to an AC?",
+  "evidence": "112 vs 960|1/9|960 kWh"
+ },
+ {
+  "id": 28,
+  "split": "dev",
+  "question": "How does the fan know when to switch on?",
+  "evidence": "at least 1 (°C|K) cooler"
+ },
+ {
+  "id": 29,
+  "split": "test",
+  "question": "How long does the white roof paint last?",
+  "evidence": "5 yr"
+ },
+ {
+  "id": 30,
+  "split": "dev",
+  "question": "How much water does the cooler drink each day?",
+  "evidence": "3–8 L|7\\.7 L"
+ },
+ {
+  "id": 31,
+  "split": "test",
+  "question": "Which craft towns could make the clay tiles?",
+  "evidence": "Bankura"
+ },
+ {
+  "id": 32,
+  "split": "dev",
+  "question": "What targets must the trial meet to be called a success?",
+  "evidence": "at most 0\\.5 °C|40 % less overheating"
+ },
+ {
+  "id": 33,
+  "split": "test",
+  "question": "What file format do I need to load my own sensor data?",
+  "evidence": "timestamp,\\s?t_out"
+ },
+ {
+  "id": 34,
+  "split": "dev",
+  "question": "Can I use the browser app without internet?",
+  "evidence": "works offline|None needs a server|internet connection"
+ },
+ {
+  "id": 35,
+  "split": "test",
+  "question": "How sure are you about the order of the fixes?",
+  "evidence": "60 times|60 re-calibrations|60-fold|day-block bootstrap"
+ },
+ {
+  "id": 36,
+  "split": "dev",
+  "question": "Which rule is used to work out the comfort temperature?",
+  "evidence": "0\\.54"
+ },
+ {
+  "id": 37,
+  "split": "test",
+  "question": "How does the mist on the roof work?",
+  "evidence": "mist (keeps|roof)|mist_roof|keeps the coated slab wet"
+ },
+ {
+  "id": 38,
+  "split": "dev",
+  "question": "What board runs the sensor node?",
+  "evidence": "ESP32"
+ },
+ {
+  "id": 39,
+  "split": "test",
+  "question": "Which way should windows face to need a blind?",
+  "evidence": "west (and|or) south|West-facing"
+ },
+ {
+  "id": 40,
+  "split": "dev",
+  "question": "How many rooms of RP Hall would need an AC?",
+  "evidence": "224"
+ },
+ {
+  "id": 41,
+  "split": "test",
+  "question": "Has radiant cooling been used in any Indian office?",
+  "evidence": "Infosys"
+ },
+ {
+  "id": 42,
+  "split": "dev",
+  "question": "What does the outdoor node on the roof record?",
+  "evidence": "[Rr]ooftop.{0,120}(sunlight|humidity)"
+ },
+ {
+  "id": 43,
+  "split": "test",
+  "question": "How long do the instruments stay in one building?",
+  "evidence": "3–4 weeks|three weeks"
+ },
+ {
+  "id": 44,
+  "split": "dev",
+  "question": "How do I combine the logs from two memory cards?",
+  "evidence": "merge_logs"
+ },
+ {
+  "id": 45,
+  "split": "test",
+  "question": "Does the roof insulation board help much?",
+  "evidence": "Roof insulation XPS|[Oo]ver-deck"
+ },
+ {
+  "id": 46,
+  "split": "dev",
+  "question": "What is the hottest temperature the weather office recorded nearby?",
+  "evidence": "47\\.2"
+ },
+ {
+  "id": 47,
+  "split": "test",
+  "question": "What does the controller do when it is cooler outside at night?",
+  "evidence": "flushes|auto-flush"
+ },
+ {
+  "id": 48,
+  "split": "dev",
+  "question": "How many automated tests are there?",
+  "evidence": "33 (automated )?tests"
+ },
+ {
+  "id": 49,
+  "split": "test",
+  "question": "Who is the faculty mentor?",
+  "evidence": "Abraham George"
+ },
+ {
+  "id": 100,
+  "split": "dev",
+  "question": "Who won the cricket world cup?",
+  "evidence": null
+ },
+ {
+  "id": 101,
+  "split": "test",
+  "question": "What is the hostel mess menu on Sunday?",
+  "evidence": null
+ },
+ {
+  "id": 102,
+  "split": "dev",
+  "question": "How do I apply for a passport?",
+  "evidence": null
+ },
+ {
+  "id": 103,
+  "split": "test",
+  "question": "What is the CGPA cut-off for placements?",
+  "evidence": null
+ },
+ {
+  "id": 104,
+  "split": "dev",
+  "question": "How many satellites does ISRO operate?",
+  "evidence": null
+ },
+ {
+  "id": 105,
+  "split": "test",
+  "question": "What is the price of gold today?",
+  "evidence": null
+ },
+ {
+  "id": 106,
+  "split": "dev",
+  "question": "Which laptop is best for gaming?",
+  "evidence": null
+ },
+ {
+  "id": 107,
+  "split": "test",
+  "question": "How do I cook biryani?",
+  "evidence": null
+ },
+ {
+  "id": 108,
+  "split": "dev",
+  "question": "What are the visiting hours of the library?",
+  "evidence": null
+ },
+ {
+  "id": 109,
+  "split": "test",
+  "question": "How do vaccines work?",
+  "evidence": null
+ },
+ {
+  "id": 110,
+  "split": "dev",
+  "question": "What is the capital of Mongolia?",
+  "evidence": null
+ },
+ {
+  "id": 111,
+  "split": "test",
+  "question": "How do I reset my ERP password?",
+  "evidence": null
+ },
+ {
+  "id": 112,
+  "split": "dev",
+  "question": "Who painted the Mona Lisa?",
+  "evidence": null
+ },
+ {
+  "id": 113,
+  "split": "test",
+  "question": "What time does the Howrah train leave?",
+  "evidence": null
+ },
+ {
+  "id": 114,
+  "split": "dev",
+  "question": "How can I learn to play the guitar?",
+  "evidence": null
+ },
+ {
+  "id": 115,
+  "split": "test",
+  "question": "What is the refund policy for the swimming pool?",
+  "evidence": null
+ },
+ {
+  "id": 116,
+  "split": "dev",
+  "question": "Which football club has the most trophies?",
+  "evidence": null
+ },
+ {
+  "id": 117,
+  "split": "test",
+  "question": "How do I file an income tax return?",
+  "evidence": null
+ },
+ {
+  "id": 118,
+  "split": "dev",
+  "question": "What is the syllabus of the GATE exam?",
+  "evidence": null
+ },
+ {
+  "id": 119,
+  "split": "test",
+  "question": "How tall is Mount Everest?",
+  "evidence": null
+ }
+]
