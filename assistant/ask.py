@@ -79,7 +79,7 @@ def ask(question: str, model=None, retriever: Retriever | None = None, k: int = 
             result = tools.call(f["name"], f.get("arguments") or "{}")
             calls.append({"tool": f["name"], "arguments": f.get("arguments"), "result": result})
             messages.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": json.dumps(result)})
-    text = (reply.get("content") or "").strip()
+    text = re.sub(r"<think>.*?</think>", "", reply.get("content") or "", flags=re.S).strip()
     if not text:
         return Answer("The model gave no answer.", passages, calls, ["empty answer"])
     if text.startswith(REFUSAL):

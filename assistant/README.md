@@ -19,7 +19,7 @@ question ─► hybrid search (BM25 + embeddings) ─► confident enough? ─ n
 | Tools | `tools.py` | Two functions the model can call; they run the calibrated room through the real April 2024 weather |
 | Model | `llm.py` | Client for any OpenAI-compatible endpoint: Gemini, OpenAI, Groq or a local Ollama server |
 | Answer | `ask.py` | Prompt, tool loop, refusal, citation and number checks |
-| Evaluation | `evaluate.py`, `eval/` | 70 labelled questions: 50 answerable, 20 off-topic |
+| Evaluation | `evaluate.py`, `eval/` | 80 labelled questions: 50 answerable, 20 off-topic, 10 that need the simulator |
 
 ## Run it
 
@@ -47,7 +47,7 @@ The confidence gate refused 9 of 10 off-topic questions and let through 24 of 25
 
 Settings (passage length, BM25 constants, fusion constant, refusal threshold, number of passages) were chosen on the 35 development questions. The 35 held-out questions were kept for reporting. The set is small, so one question moves a held-out score by 4 points.
 
-**What this does not measure.** These figures cover search and refusal, not the wording of the final answer. To score a language model on the held-out questions run `python -m assistant.evaluate --llm`; it writes `eval/llm_results.json`. The questions were written from the documents, not collected from real users, so expect lower scores on real questions.
+**What this does not measure.** These figures cover search and refusal, not the wording of the final answer. To score a language model on the held-out questions run `python -m assistant.evaluate --llm`; it writes one file per model to `eval/llm/`. The questions were written from the documents, not collected from real users, so expect lower scores on real questions.
 
 ## Limits
 

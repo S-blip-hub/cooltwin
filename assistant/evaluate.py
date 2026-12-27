@@ -51,13 +51,17 @@ def evaluate(r: Retriever, split: str) -> dict:
 def evaluate_llm(r: Retriever, model, split: str = "test") -> dict:
     """Automatic checks only: does the answer hold the evidence, and does it pass the citation and number checks?"""
     rows = []
-    for q in load(split):
+    for q in load(split) + load("tools"):
         a = ask(q["question"], model, r)
         refused = a.text.startswith(REFUSAL)
         rows.append({"question": q["question"], "answer": a.text, "warnings": a.warnings, "tools": [c["tool"] for c in a.tool_calls],
                      "ok": refused if not q["evidence"] else (not refused and bool(re.search(q["evidence"], a.text)))})
-    return {"model": model.model, "questions": len(rows), "evidence_in_answer_or_correct_refusal": round(np.mean([x["ok"] for x in rows]), 3),
-            "passed_all_checks": round(np.mean([not x["warnings"] for x in rows]), 3), "answers": rows}
+    kinds = [q["split"] if q["split"] == "tools" else "answerable" if q["evidence"] else "off_topic" for q in load(split) + load("tools")]
+    share = lambda k, key: round(float(np.mean([key(x) for x, t in zip(rows, kinds) if t == k])), 3)
+    return {"model": model.model, "questions": len(rows), "answer_contains_evidence": share("answerable", lambda x: x["ok"]),
+            "off_topic_refused": share("off_topic", lambda x: x["ok"]), "simulator_questions_correct": share("tools", lambda x: x["ok"]),
+            "simulator_called_when_needed": share("tools", lambda x: bool(x["tools"])),
+            "passed_citation_and_number_checks": round(float(np.mean([not x["warnings"] for x in rows])), 3), "answers": rows}
 
 
 def main(argv=None) -> None:
@@ -67,7 +71,8 @@ def main(argv=None) -> None:
     (HERE / "retrieval_results.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
     if a.llm:
         model = ChatModel.from_env() or ap.error("set LLM_BASE_URL and LLM_MODEL first")
-        out = evaluate_llm(r, model); (HERE / "llm_results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+        out = evaluate_llm(r, model); (HERE / "llm").mkdir(exist_ok=True)
+        (HERE / "llm" / (re.sub(r"[/:]", "_", model.model) + ".json")).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
         print({k: v for k, v in out.items() if k != "answers"})
 
 
