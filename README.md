@@ -1,5 +1,7 @@
 # CoolTwin
 
+[![Tests](https://github.com/S-blip-hub/cooltwin/actions/workflows/tests.yml/badge.svg)](https://github.com/S-blip-hub/cooltwin/actions/workflows/tests.yml)
+
 **Cooler rooms without air-conditioning: a sensor-calibrated digital twin that picks the architectural fixes that work, a terracotta cool ceiling that cools the bed zone with water instead of a compressor, and measured proof of the result.**
 
 Presented at the Seva First Innovation Challenge, Eastern Region District Conclave, IIT Kharagpur, 17 December 2026.
